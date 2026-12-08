@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> NormalRun: "Exec / Waitlist Running"
+    NormalRun --> Checkpoint: "TC PHASCHNG (Update PHASE Table)"
+    Checkpoint --> NormalRun: "Commit Group State"
+    NormalRun --> HardwareFault: "Parity / TC Trap / Night Watchman"
+    NormalRun --> SoftwareAbort: "BAILOUT (1201 / 1202 Pool Exhausted)"
+    HardwareFault --> GOPROG: "RESTART Lamp ON + Increment REDOCTR"
+    SoftwareAbort --> GOPROG: "Record FAILREG + Trigger Restart"
+    GOPROG --> ClearStale: "Reset Core Sets, VACs, & Transient Tasks"
+    ClearStale --> RestoreGroups: "Scan PHASE Tables (Active Groups)"
+    RestoreGroups --> NormalRun: "Re-schedule Preserved Guidance & DAP"

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 616" width="1100" height="616" role="img" aria-label="Apollo 11 1201 &amp; 1202 Program Alarms: Cycle Stealing &amp; Restart Recovery">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="1096" height="612" rx="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+  <rect x="2" y="2" width="1096" height="68" rx="10" fill="#E2E8F0"/>
+  <rect x="2" y="54" width="1096" height="16" fill="#E2E8F0"/>
+  <line x1="2" y1="70" x2="1098" y2="70" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0F172A">Apollo 11 1201 &amp; 1202 Program Alarms: Cycle Stealing &amp; Restart Recovery</text>
+  <text x="28" y="57" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">Hardware counter cycle stealing, Executive pool exhaustion, and PHASE-table graceful degradation</text>
+  <rect x="28" y="94" width="248" height="134" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="40" y="118" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">1. Hardware Trigger (800 Hz)</text>
+  <text x="40" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Rendezvous Radar CDU left in</text>
+  <text x="40" y="162" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">SLEW/AUTO mode; 6.4 kHz phase</text>
+  <text x="40" y="182" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">mismatch steals ~12,800 MCT/s</text>
+  <text x="40" y="202" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">(~15% of 85,333 MCT/s CPU)</text>
+  <line x1="276" y1="161" x2="290" y2="161" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <rect x="292" y="94" width="248" height="134" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="304" y="118" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">2. CPU Starvation &amp; Backlog</text>
+  <text x="304" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Background Executive jobs run</text>
+  <text x="304" y="162" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">15% slower; 2-second Servicer</text>
+  <text x="304" y="182" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">navigation cycle falls behind,</text>
+  <text x="304" y="202" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">queuing overlapping radar/nav jobs</text>
+  <line x1="540" y1="161" x2="554" y2="161" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <rect x="556" y="94" width="248" height="134" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="568" y="118" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">3. Resource Exhaustion</text>
+  <text x="568" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• 1202: All 7 Core Sets full</text>
+  <text x="568" y="162" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">  (NOVAC2: NO CORE SETS)</text>
+  <text x="568" y="182" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• 1201: All 5 VAC areas full</text>
+  <text x="568" y="202" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">  (FINDVAC: NO VAC AREAS)</text>
+  <line x1="804" y1="161" x2="818" y2="161" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <rect x="820" y="94" width="248" height="134" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="832" y="118" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">4. BAILOUT &amp; PHASE Recovery</text>
+  <text x="832" y="142" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Software triggers Go-To-Restart</text>
+  <text x="832" y="162" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">(GOPROG); drops low-priority</text>
+  <text x="832" y="182" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">display/radar jobs; restarts P63</text>
+  <text x="832" y="202" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">guidance from PHASE checkpoints</text>
+  <text x="28" y="262" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">CPU Cycle-Stealing Budget (85,333 MCT/s) &amp; Executive Pool Exhaustion</text>
+  <rect x="28" y="276" width="250.56" height="42" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="153.28" y="302" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">DAP &amp; Interrupts (~24%)</text>
+  <rect x="278.56" y="276" width="459.36" height="42" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="508.24" y="302" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">P63/P64 Servicer &amp; Guidance (~44%)</text>
+  <rect x="737.9200000000001" y="276" width="177.48000000000002" height="42" fill="#94A3B8" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="826.6600000000001" y="302" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">DSKY / Downlink / Misc (~17%)</text>
+  <rect x="915.4" y="276" width="156.6" height="42" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="993.6999999999999" y="302" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">RR Steal (~15%)</text>
+  <rect x="28" y="344" width="510" height="190" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="44" y="370" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#059669">PRESERVED Across BAILOUT Restart (~1.5–2 s)</text>
+  <text x="44" y="398" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#0F172A">✓ IMU state vector, velocity (PIPA), &amp; gimbal angles</text>
+  <text x="44" y="423" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#0F172A">✓ Powered Descent Program (P63/P64) via PHASE tables</text>
+  <text x="44" y="448" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#0F172A">✓ Digital Autopilot (DAP) attitude &amp; DPS throttle control</text>
+  <text x="44" y="473" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#0F172A">✓ Waitlist critical timers (T3/T4/T5/T6) &amp; Mission clock</text>
+  <text x="44" y="498" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#0F172A">✓ Alarm codes logged in FAILREG (01202₈ / 01201₈)</text>
+  <rect x="562" y="344" width="510" height="190" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <text x="578" y="370" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#DC2626">DROPPED / SHED to Shed Overload</text>
+  <text x="578" y="398" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#0F172A">✗ Stale queued Executive jobs (all Core Sets / VACs cleared)</text>
+  <text x="578" y="423" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#0F172A">✗ Non-essential Rendezvous Radar monitoring tasks</text>
+  <text x="578" y="448" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#0F172A">✗ Lower-priority DSKY display updates (blanked briefly)</text>
+  <text x="578" y="473" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#0F172A">✗ Apollo 11 PDI alarms (~102:38–102:43 GET): four 1202</text>
+  <text x="578" y="498" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#0F172A">  alarms and one 1201 alarm (MSC-00171 §5 &amp; §16.2.5)</text>
+  <rect x="28" y="552" width="1044" height="44" rx="6" fill="#E2E8F0"/>
+  <text x="44" y="579" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">Ground Decision (Garman → Bales → Kranz): Because alarms were non-fatal restarts (priority jobs preserved), EECOM/GUIDO called &quot;GO&quot;.</text>
+</svg>

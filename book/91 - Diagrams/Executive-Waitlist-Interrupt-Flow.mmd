@@ -1,0 +1,8 @@
+flowchart TD
+    HW["Hardware Interrupts (10 RUPT Lines: T3, T4, T5, T6, KEY, UP, DOWN, RADAR, HAND)"] -->|"Latch between MCTs"| RUPT["RUPT Handler (INHINT / Save ARUPT..BRUPT)"]
+    RUPT -->|"T3RUPT every 10 ms"| WL["Waitlist Delta-Queue (Short Timed Tasks <= 120 s)"]
+    RUPT -->|"T4RUPT / T5RUPT"| DAP["DAP & DSKY Display Refresh (100 ms / 120 ms)"]
+    WL -->|"Spawns Background Job"| EXEC["Executive Priority Scheduler (NOVAC / FINDVAC)"]
+    EXEC -->|"8 Core Sets (1 active + 7 dynamic) + 5 VACs"| RUN["Highest-Priority Ready Job (PRIO 01000..37000)"]
+    RUN -->|"Core Set (1202) / VAC (1201) Full"| BAIL["BAILOUT -> GOPROG Software Restart"]
+    BAIL -->|"PHASE Table Checkpoints"| RUN

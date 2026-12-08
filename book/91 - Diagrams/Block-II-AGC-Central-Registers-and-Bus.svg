@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="1100" height="660" role="img" aria-label="Block II AGC: Central Registers &amp; Shared 16-Bit Write Bus">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <!-- Explicit Light Card Background for Light & Dark Theme Contrast -->
+  <rect x="2" y="2" width="1096" height="656" rx="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+  <!-- Title Banner -->
+  <rect x="2" y="2" width="1096" height="68" rx="10" fill="#E2E8F0"/>
+  <rect x="2" y="54" width="1096" height="16" fill="#E2E8F0"/>
+  <line x1="2" y1="70" x2="1098" y2="70" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0F172A">Block II AGC: Central Registers &amp; Shared 16-Bit Write Bus (W)</text>
+  <text x="28" y="57" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">Single shared parallel data bus gated by R&lt;reg&gt; (drive onto W) and W&lt;reg&gt; (latch from W) control pulses</text>
+
+  <!-- Central Shared 16-Bit Write Bus (W) Backbone -->
+  <rect x="34" y="316" width="1032" height="38" rx="7" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+  <text x="550" y="340" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F8FAFC">SHARED 16-BIT PARALLEL WRITE BUS (W) — 15 Data Bits + Bit 16 (Overflow / Parity)</text>
+
+  <!-- TOP ROW (Above W Bus): Central Registers A, L, Q | B & SQ | S & G Memory Interface -->
+  <!-- Box 1: A, L, Q Central Registers -->
+  <rect x="34" y="96" width="320" height="176" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="48" y="121" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2563EB">Central Accumulator &amp; Link Registers</text>
+  <rect x="48" y="134" width="292" height="38" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="58" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">A (0000₈)</text>
+  <text x="142" y="158" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">16-bit Accumulator (B16=Ovf)</text>
+  <rect x="48" y="180" width="292" height="38" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="58" y="204" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">L (0001₈)</text>
+  <text x="142" y="204" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Lower Product / Quotient</text>
+  <rect x="48" y="226" width="292" height="36" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="58" y="249" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">Q (0002₈)</text>
+  <text x="142" y="249" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Return Addr (TC / RUPT link)</text>
+  <!-- Bidirectional R/W taps to W bus -->
+  <line x1="130" y1="272" x2="130" y2="313" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="138" y="299" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2563EB">RA / RL / RQ</text>
+  <line x1="255" y1="316" x2="255" y2="275" stroke="#1E293B" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <text x="263" y="299" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#1E293B">WA / WL / WQ</text>
+
+  <!-- Box 2: B Buffer & SQ Sequence Register -->
+  <rect x="382" y="96" width="336" height="176" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="396" y="121" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#92400E">Instruction Buffer (B) &amp; Sequence (SQ)</text>
+  <rect x="396" y="136" width="308" height="54" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+  <text x="408" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">B Register (Buffer)</text>
+  <text x="408" y="177" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Holds next instruction word or operand</text>
+  <rect x="396" y="200" width="308" height="58" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/>
+  <text x="408" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">SQ (Sequence) &amp; EXTEND FF</text>
+  <text x="408" y="241" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Latches 3-bit opcode + 2-bit QC + ExtraCode</text>
+  <line x1="470" y1="272" x2="470" y2="313" stroke="#D97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <text x="478" y="299" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">RB</text>
+  <line x1="600" y1="316" x2="600" y2="275" stroke="#1E293B" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <text x="608" y="299" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#1E293B">WB / WSQ</text>
+
+  <!-- Box 3: S, G & Memory Banks + Parity -->
+  <rect x="746" y="96" width="320" height="176" rx="8" fill="#E0E7FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="760" y="121" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E40AF">Memory Interface (S, G) &amp; Parity</text>
+  <text x="760" y="146" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">• S (Memory Addr): 12-bit + EB/FB/SB decode</text>
+  <text x="760" y="168" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">• G (Memory Buffer): Erasable &amp; Rope R/W</text>
+  <text x="760" y="190" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">• Editing Regs: CYR, SR, CYL, EDOP (0020–23₈)</text>
+  <rect x="760" y="206" width="292" height="54" rx="5" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="772" y="227" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#991B1B">Odd Parity Generator &amp; Checker</text>
+  <text x="772" y="246" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Checks every read → Restart &amp; CH77 Alarm</text>
+  <line x1="830" y1="272" x2="830" y2="313" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="838" y="299" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#2563EB">RG</text>
+  <line x1="950" y1="316" x2="950" y2="275" stroke="#1E293B" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <text x="958" y="299" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#1E293B">WS / WG</text>
+
+  <!-- BOTTOM ROW (Below W Bus): Z & Bank Regs | 1's Comp Adder (X, Y, U) | Timing & I/O Channels -->
+  <!-- Box 4: Z & Bank Registers -->
+  <rect x="34" y="396" width="320" height="190" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="48" y="421" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#065F46">Program Counter &amp; Bank Registers</text>
+  <rect x="48" y="434" width="292" height="44" rx="5" fill="#FFFFFF" stroke="#059669" stroke-width="1.4"/>
+  <text x="58" y="454" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">Z (0005₈)</text>
+  <text x="142" y="454" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">12-bit Program Counter</text>
+  <text x="58" y="471" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">Auto-incremented via adder each instruction</text>
+  <rect x="48" y="488" width="292" height="84" rx="5" fill="#FFFFFF" stroke="#059669" stroke-width="1.4"/>
+  <text x="58" y="509" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">EB / FB / BB (0003₈–0006₈)</text>
+  <text x="58" y="529" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• EB: 3-bit Erasable bank (1400–1777₈)</text>
+  <text x="58" y="548" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• FB: 5-bit Fixed bank (2000–3777₈)</text>
+  <text x="58" y="566" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• BB: Composite Both-Bank mirror</text>
+  <line x1="130" y1="396" x2="130" y2="357" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="138" y="381" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#065F46">RZ / RBB</text>
+  <line x1="255" y1="354" x2="255" y2="393" stroke="#1E293B" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <text x="263" y="381" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#1E293B">WZ / WBB</text>
+
+  <!-- Box 5: 1's Complement Adder (X, Y, U) -->
+  <rect x="382" y="396" width="336" height="190" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+  <text x="396" y="421" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#DC2626">1&apos;s Complement Adder (X, Y, U)</text>
+  <text x="396" y="446" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">• X &amp; Y input latches sample Write Bus (WX, WY)</text>
+  <text x="396" y="468" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">• End-Around Carry (EAC): C_out → C_in (CI)</text>
+  <text x="396" y="490" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">• U (Combinational Sum) gated back onto W (RU)</text>
+  <rect x="396" y="506" width="308" height="66" rx="6" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.4"/>
+  <text x="408" y="527" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Timing &amp; Control Pulse Matrix (TP1–TP12)</text>
+  <text x="408" y="546" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">2.048 MHz → 1.024 MHz | 12 phases = 11.72 µs MCT</text>
+  <text x="408" y="564" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Generates R&lt;reg&gt;, W&lt;reg&gt;, &amp; PINC/MINC/DINC</text>
+  <line x1="470" y1="396" x2="470" y2="357" stroke="#DC2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <text x="478" y="381" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#DC2626">RU / RCI</text>
+  <line x1="600" y1="354" x2="600" y2="393" stroke="#1E293B" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <text x="608" y="381" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#1E293B">WX / WY</text>
+
+  <!-- Box 6: I/O Channels, Counters & Interrupt Priority -->
+  <rect x="746" y="396" width="320" height="190" rx="8" fill="#F1F5F9" stroke="#1E293B" stroke-width="2"/>
+  <text x="760" y="421" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">I/O Channels, Counters &amp; RUPTs</text>
+  <text x="760" y="446" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">• 512 I/O channels (DSKY, IMU, Radar, DAP)</text>
+  <text x="760" y="468" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">• Read/Write via EXTEND channel ops (00–07)</text>
+  <text x="760" y="490" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">• 28 Unprogrammed Counters (0024₈–0057₈)</text>
+  <text x="760" y="512" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">  steal 1 MCT (PINC / MINC / DINC) via W bus</text>
+  <text x="760" y="534" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">• 10 Hardware RUPT lines latched between MCTs</text>
+  <text x="760" y="556" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">• Saves Z/BB/A/L/Q to ZRUPT..QRUPT</text>
+  <line x1="830" y1="396" x2="830" y2="357" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="838" y="381" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#065F46">RCH</text>
+  <line x1="950" y1="354" x2="950" y2="393" stroke="#1E293B" stroke-width="2" marker-end="url(#arrow-dark)"/>
+  <text x="958" y="381" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#1E293B">WCH</text>
+
+  <!-- Footer Note -->
+  <rect x="34" y="606" width="1032" height="36" rx="6" fill="#E2E8F0"/>
+  <text x="50" y="629" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">Micro-Step Transfer: Within a single T-phase (0.98 µs), one R&lt;src&gt; pulse drives the Write Bus (W) and one or more W&lt;dst&gt; pulses latch it.</text>
+</svg>

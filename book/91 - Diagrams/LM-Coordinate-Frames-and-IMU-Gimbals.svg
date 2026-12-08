@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 618" width="1100" height="618" role="img" aria-label="LM Coordinate Frames, IMU Gimbals &amp; REFSMMAT Transformations">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="1096" height="614" rx="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+  <rect x="2" y="2" width="1096" height="68" rx="10" fill="#E2E8F0"/>
+  <rect x="2" y="54" width="1096" height="16" fill="#E2E8F0"/>
+  <line x1="2" y1="70" x2="1098" y2="70" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0F172A">LM Coordinate Frames, IMU Gimbals &amp; REFSMMAT Transformations</text>
+  <text x="28" y="57" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">Relationship between Basic Reference, Stable Member, and LM Body frames in PGNCS</text>
+  <rect x="28" y="92" width="490" height="445" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="273" y="120" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#2563EB">3-Axis Inertial Measurement Unit (IMU)</text>
+  <ellipse cx="273" cy="305" rx="185" ry="155" fill="#EFF6FF" stroke="#1E293B" stroke-width="2.5"/>
+  <text x="273" y="173" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Outer Gimbal (OGA / CDUX — Spacecraft Roll)</text>
+  <ellipse cx="273" cy="305" rx="135" ry="110" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+  <text x="273" y="219" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#92400E">Middle Gimbal (MGA / CDUZ — Lock @ ±85°)</text>
+  <ellipse cx="273" cy="305" rx="88" ry="68" fill="#D1FAE5" stroke="#059669" stroke-width="2.5"/>
+  <text x="273" y="260" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#065F46">Inner Gimbal (IGA / CDUY)</text>
+  <rect x="217" y="279" width="112" height="52" rx="8" fill="#1E293B"/>
+  <text x="273" y="301" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Stable Member</text>
+  <text x="273" y="319" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#CBD5E1">3 IRIGs + 3 PIPAs</text>
+  <text x="273" y="492" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1E293B">Resolvers → Coupling Data Units (CDUX, CDUY, CDUZ)</text>
+  <text x="273" y="512" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">PIPAs measure Δv pulses along Stable Member axes (SM)</text>
+  <rect x="555" y="92" width="517" height="90" rx="8" fill="#E2E8F0" stroke="#1E293B" stroke-width="2"/>
+  <text x="569" y="117" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">1. Basic Reference Frame (BRF / Inertial)</text>
+  <text x="569" y="141" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">Earth/Moon-centered J2000/B1950 inertial frame</text>
+  <text x="569" y="162" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Used by Coasting Integration &amp; Lunar Ephemeris</text>
+  <line x1="813" y1="182" x2="813" y2="204" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <text x="826" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#DC2626">× REFSMMAT</text>
+  <rect x="555" y="206" width="517" height="90" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
+  <text x="569" y="231" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">2. Stable Member Frame (SM)</text>
+  <text x="569" y="255" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">Fixed in inertial space by 3 gyro-stabilized loops</text>
+  <text x="569" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Aligned to mission REFSMMAT via P52 + AOT star sightings</text>
+  <line x1="813" y1="296" x2="813" y2="318" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <text x="826" y="312" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#DC2626">× R_SM→NB (CDUs)</text>
+  <rect x="555" y="320" width="517" height="90" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="569" y="345" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">3. Navigation Base / LM Body Frame (NB / B)</text>
+  <text x="569" y="369" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">Rotated from SM by Euler gimbal angles (CDUX, CDUY, CDUZ)</text>
+  <text x="569" y="390" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">X_B = Thrust/Up (LM) | Y_B = Lateral | Z_B = Forward/Window</text>
+  <line x1="813" y1="410" x2="813" y2="432" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arrow-dark)"/>
+  <text x="826" y="426" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#DC2626">× R_NB→LR / DAP</text>
+  <rect x="555" y="434" width="517" height="90" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="569" y="459" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">4. Landing Radar &amp; Control Axes (LR / DAP)</text>
+  <text x="569" y="483" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">Transformation matrices convert SM Δv &amp; velocity</text>
+  <text x="569" y="504" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">into body-axis RCS/DPS commands &amp; FDAI attitude display</text>
+  <rect x="28" y="554" width="1044" height="44" rx="6" fill="#E2E8F0"/>
+  <text x="44" y="581" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">Key Distinction: SM→BRF uses the 3×3 matrix REFSMMAT; SM→Body uses real-time gimbal angles from CDUX/Y/Z.</text>
+</svg>

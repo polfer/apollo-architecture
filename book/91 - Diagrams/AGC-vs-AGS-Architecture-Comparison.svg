@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 695" width="1100" height="695" role="img" aria-label="AGC vs. AGS (MARCO 4418 AEA): Dissimilar Redundancy Architecture">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="1096" height="691" rx="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+  <rect x="2" y="2" width="1096" height="68" rx="10" fill="#E2E8F0"/>
+  <rect x="2" y="54" width="1096" height="16" fill="#E2E8F0"/>
+  <line x1="2" y1="70" x2="1098" y2="70" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0F172A">AGC vs. AGS (MARCO 4418 AEA): Dissimilar Redundancy Architecture</text>
+  <text x="28" y="57" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">Side-by-side comparison of Primary (PGNCS) and Abort (AGS) Guidance Computers</text>
+  <rect x="28" y="92" width="204" height="40" rx="6" fill="#1E293B"/>
+  <text x="130.0" y="117" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Architectural Dimension</text>
+  <rect x="240" y="92" width="417" height="40" rx="6" fill="#2563EB"/>
+  <text x="448.5" y="117" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Block II AGC (MIT I-Lab / Raytheon)</text>
+  <rect x="665" y="92" width="407" height="40" rx="6" fill="#D97706"/>
+  <text x="868.5" y="117" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">AGS / AEA MARCO 4418 (TRW)</text>
+  <rect x="28" y="140" width="204" height="58" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="40" y="174" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Mission Role</text>
+  <rect x="240" y="140" width="417" height="58" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="252" y="163" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Primary GNC (PGNCS) in CM &amp; LM;</text>
+  <text x="252" y="182" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Handles powered descent &amp; lunar landing</text>
+  <rect x="665" y="140" width="407" height="58" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="677" y="163" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Dissimilar backup in LM only;</text>
+  <text x="677" y="182" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Orbital abort &amp; rendezvous rescue (no landing)</text>
+  <rect x="28" y="198" width="204" height="58" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="40" y="232" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Word &amp; Math</text>
+  <rect x="240" y="198" width="417" height="58" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="252" y="221" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">15-bit data + 1 odd-parity bit;</text>
+  <text x="252" y="240" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Signed 1&apos;s complement (+0 / -0, EAC)</text>
+  <rect x="665" y="198" width="407" height="58" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="677" y="221" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">18-bit data (17b + sign);</text>
+  <text x="677" y="240" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Signed 2&apos;s complement (unique zero)</text>
+  <rect x="28" y="256" width="204" height="58" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="40" y="290" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Memory</text>
+  <rect x="240" y="256" width="417" height="58" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="252" y="279" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">2,048 w Erasable Ferrite Core RAM +</text>
+  <text x="252" y="298" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">36,864 w Core Rope ROM (banked)</text>
+  <rect x="665" y="256" width="407" height="58" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="677" y="279" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">4,096 w total Ferrite Core RAM/ROM</text>
+  <text x="677" y="298" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">(2,048 w fixed + 2,048 w scratch)</text>
+  <rect x="28" y="314" width="204" height="58" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="40" y="348" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Logic &amp; Clock</text>
+  <rect x="240" y="314" width="417" height="58" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="252" y="337" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">RTL dual 3-input NOR flatpacks;</text>
+  <text x="252" y="356" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">2.048 MHz clock → 11.72 µs MCT</text>
+  <rect x="665" y="314" width="407" height="58" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="677" y="337" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Microelectronic DTL / flatpacks;</text>
+  <text x="677" y="356" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">1.024 MHz clock (10 µs add, 73 µs mul)</text>
+  <rect x="28" y="372" width="204" height="58" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="40" y="406" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">ISA &amp; VM</text>
+  <rect x="240" y="372" width="417" height="58" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="252" y="395" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">3-bit opcode + quarter-codes + EXTEND;</text>
+  <text x="252" y="414" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Includes Mathematical Interpreter VM</text>
+  <rect x="665" y="372" width="407" height="58" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="677" y="395" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">5-bit opcode + 1-bit index tag (010000₈) +</text>
+  <text x="677" y="414" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">12-bit address; native fixed-point only</text>
+  <rect x="28" y="430" width="204" height="58" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="40" y="464" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Sensors</text>
+  <rect x="240" y="430" width="417" height="58" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="252" y="453" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Gimbaled 3-axis IMU + AOT/Sextant +</text>
+  <text x="252" y="472" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Landing &amp; Rendezvous Radars</text>
+  <rect x="665" y="430" width="407" height="58" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="677" y="453" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Strapped-down Abort Sensor Assembly (ASA):</text>
+  <text x="677" y="472" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">3 body-mounted gyros + 3 accelerometers</text>
+  <rect x="28" y="488" width="204" height="58" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="40" y="522" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">OS &amp; Timing</text>
+  <rect x="240" y="488" width="417" height="58" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="252" y="511" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Priority Executive (Core Sets/VACs) +</text>
+  <text x="252" y="530" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Waitlist + 10 RUPT + PHASE Restarts</text>
+  <rect x="665" y="488" width="407" height="58" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="677" y="511" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Fixed 20 ms (50 Hz) cyclic executive;</text>
+  <text x="677" y="530" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Deterministic loop without dynamic preemption</text>
+  <rect x="28" y="546" width="204" height="58" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="40" y="580" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">UI &amp; Software</text>
+  <rect x="240" y="546" width="417" height="58" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="252" y="569" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">DSKY (Verb/Noun/Program);</text>
+  <text x="252" y="588" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Comanche055 &amp; Luminary099 (YUL)</text>
+  <rect x="665" y="546" width="407" height="58" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="677" y="569" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">DEDA (Octal Addr/Data + Hold/Clear/Enter);</text>
+  <text x="677" y="588" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Flight Programs FP6 &amp; FP8 (LEMAP)</text>
+  <rect x="28" y="618" width="1044" height="62" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="44" y="641" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#059669">Dissimilar Redundancy Principle (Zero Common-Mode Failure):</text>
+  <text x="44" y="661" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#0F172A">Different contractor (MIT vs TRW), CPU &amp; arithmetic (15-bit 1&apos;s comp vs 18-bit 2&apos;s comp), sensors (gimbaled IMU vs strapped-down ASA), and OS.</text>
+</svg>

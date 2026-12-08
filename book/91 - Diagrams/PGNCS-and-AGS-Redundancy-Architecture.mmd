@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph PGNCS["Primary Guidance (PGNCS - MIT I-Lab)"]
+        IMU["3-Axis Gimbaled IMU + PIPAs"] --> AGC["Block II AGC / LGC (15-bit + Parity)"]
+        LR["Landing & Rendezvous Radars"] --> AGC
+        AOT["Optical Alignment (AOT / Sextant)"] --> AGC
+        AGC <--> DSKY["DSKY (Verb / Noun / Program)"]
+    end
+    subgraph AGS["Abort Guidance System (AGS - TRW Backup)"]
+        ASA["Strapped-Down ASA (3 Gyros + 3 Accels)"] --> AEA["MARCO 4418 AEA (18-bit 2s Comp)"]
+        RR_AGS["Rendezvous Radar Interface"] --> AEA
+        AEA <--> DEDA["DEDA (Octal Addr / Data)"]
+    end
+    PGNCS -->|"Selected Mode"| RCS_DPS["LM RCS Thrusters + DPS / APS Engines"]
+    AGS -->|"Abort Backup Mode"| RCS_DPS

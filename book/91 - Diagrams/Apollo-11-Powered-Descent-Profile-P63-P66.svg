@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 632" width="1100" height="632" role="img" aria-label="Apollo 11 Powered Descent Profile (P63 → P64 → P66)">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="1096" height="628" rx="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+  <rect x="2" y="2" width="1096" height="68" rx="10" fill="#E2E8F0"/>
+  <rect x="2" y="54" width="1096" height="16" fill="#E2E8F0"/>
+  <line x1="2" y1="70" x2="1098" y2="70" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0F172A">Apollo 11 Powered Descent Profile (P63 → P64 → P66)</text>
+  <text x="28" y="57" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">LM-5 Eagle descent phases from PDI to Tranquility Base correlated with Luminary 099 &amp; MSC-00171</text>
+  <rect x="150" y="110" width="915" height="350" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="150" y="110" width="470" height="350" fill="#EFF6FF" opacity="0.65"/>
+  <rect x="620" y="110" width="245" height="350" fill="#FEF3C7" opacity="0.55"/>
+  <rect x="865" y="110" width="200" height="350" fill="#ECFDF5" opacity="0.65"/>
+  <text x="385" y="135" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2563EB">P63: Braking Phase (~8.5 min)</text>
+  <text x="742" y="135" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#D97706">P64: Approach &amp; LPD</text>
+  <text x="965" y="135" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#059669">P66 (ROD) / P65</text>
+  <line x1="620" y1="110" x2="620" y2="460" stroke="#D97706" stroke-width="2" stroke-dasharray="6,4"/>
+  <line x1="865" y1="110" x2="865" y2="460" stroke="#059669" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="150" y="456" width="915" height="14" fill="#475569"/>
+  <text x="607" y="486" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Downrange Distance to Tranquility Base →</text>
+  <line x1="144" y1="140" x2="150" y2="140" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="150" y1="140" x2="1065" y2="140" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="140" y="144" text-anchor="end" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E293B">50,000 ft (15.2 km)</text>
+  <line x1="144" y1="210" x2="150" y2="210" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="150" y1="210" x2="1065" y2="210" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="140" y="214" text-anchor="end" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E293B">35,000 ft</text>
+  <line x1="144" y1="285" x2="150" y2="285" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="150" y1="285" x2="1065" y2="285" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="140" y="289" text-anchor="end" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E293B">20,000 ft</text>
+  <line x1="144" y1="360" x2="150" y2="360" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="150" y1="360" x2="1065" y2="360" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="140" y="364" text-anchor="end" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E293B">7,500 ft (High Gate)</text>
+  <line x1="144" y1="425" x2="150" y2="425" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="150" y1="425" x2="1065" y2="425" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="140" y="429" text-anchor="end" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E293B">500 ft (Low Gate)</text>
+  <line x1="144" y1="456" x2="150" y2="456" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="150" y1="456" x2="1065" y2="456" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="140" y="460" text-anchor="end" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E293B">0 ft (Surface)</text>
+  <path d="M 170 140 C 310 155, 480 265, 620 360 C 725 400, 805 412, 865 425 C 920 438, 965 446, 1005 455" fill="none" stroke="#1E293B" stroke-width="3.5"/>
+  <circle cx="170" cy="140" r="6.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="182" y="126" text-anchor="start" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2563EB">PDI Ignition (102:33:05 GET)</text>
+  <text x="182" y="140" text-anchor="start" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#1E293B">Alt ~50,000 ft | v ≈ 5,560 ft/s</text>
+  <circle cx="315" cy="180" r="6.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="327" y="166" text-anchor="start" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#DC2626">1202 Alarm #1 (~102:38 GET)</text>
+  <text x="327" y="180" text-anchor="start" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#1E293B">Core Set overflow → BAILOUT restart</text>
+  <circle cx="435" cy="245" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="447" y="235" text-anchor="start" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#059669">Landing Radar Lock-On</text>
+  <text x="447" y="249" text-anchor="start" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#1E293B">Alt ~35,000 ft | Velocity/Alt updates</text>
+  <circle cx="620" cy="360" r="6.5" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="610" y="344" text-anchor="end" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#D97706">High Gate (P63 → P64)</text>
+  <text x="610" y="358" text-anchor="end" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#1E293B">Alt ~7,500 ft | Pitchover &amp; LPD</text>
+  <circle cx="865" cy="425" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="853" y="409" text-anchor="end" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#059669">Low Gate (P64 → P66)</text>
+  <text x="853" y="423" text-anchor="end" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#1E293B">Alt ~500 ft | ROD control</text>
+  <circle cx="1005" cy="455" r="6.5" fill="#0F172A" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="1005" y="431" text-anchor="end" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Contact &amp; Shutdown</text>
+  <text x="1005" y="445" text-anchor="end" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#1E293B">102:45:40 GET</text>
+  <rect x="28" y="505" width="336" height="106" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="42" y="529" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">P63: Braking Phase</text>
+  <text x="42" y="552" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• Quartic guidance targets High Gate</text>
+  <text x="42" y="572" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• Full DPS thrust (~10,500 lbf) → throttle-down</text>
+  <text x="42" y="592" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• Absorbs 1202 (×4) &amp; 1201 (×1) via BAILOUT</text>
+  <rect x="382" y="505" width="336" height="106" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="396" y="529" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">P64: Approach Phase</text>
+  <text x="396" y="552" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• LM pitches upright for forward visibility</text>
+  <text x="396" y="572" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• Landing Point Designator (LPD) aim angle</text>
+  <text x="396" y="592" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• Crew RHC inputs shift target aimpoint</text>
+  <rect x="736" y="505" width="336" height="106" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="750" y="529" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">P65 (Auto) vs P66 (ROD flown)</text>
+  <text x="750" y="552" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• P65: Fully automatic vertical descent</text>
+  <text x="750" y="572" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• P66: Semiautomatic ROD (1 ft/s clicks)</text>
+  <text x="750" y="592" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• Apollo 11 flew P66 to clear boulder crater</text>
+</svg>

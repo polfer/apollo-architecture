@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 705" width="1100" height="705" role="img" aria-label="Block II AGC: Instruction Encoding &amp; Quarter-Code Map">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="1096" height="701" rx="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+  <rect x="2" y="2" width="1096" height="68" rx="10" fill="#E2E8F0"/>
+  <rect x="2" y="54" width="1096" height="16" fill="#E2E8F0"/>
+  <line x1="2" y1="70" x2="1098" y2="70" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0F172A">Block II AGC: Instruction Encoding &amp; Quarter-Code Map</text>
+  <text x="28" y="57" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">Verified against Virtual AGC yaAGC/agc_disassembler.c &amp; Block II ISA</text>
+  <rect x="28" y="88" width="1044" height="72" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="44" y="112" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">How 3 Opcode Bits Encode 33+ Instructions</text>
+  <text x="44" y="132" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">Because Erasable memory uses only 10 address bits (0000₈–1777₈), bits 12–11 are freed as Quarter-Codes (QC) for Erasable-only</text>
+  <text x="44" y="150" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#1E293B">opcodes. Preceding an instruction with EXTEND (00006₈) flips the hardware ExtraCode bit to double the available opcode table.</text>
+  <text x="28" y="188" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Format A: 12-Bit Full-Address Instruction (Fixed or Erasable)</text>
+  <rect x="28" y="198" width="210" height="38" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="133" y="222" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">Bits 15–13: Opcode (3b)</text>
+  <rect x="238" y="198" width="834" height="38" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="655" y="222" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">Bits 12–1: 12-Bit Address (0000₈ – 7777₈)</text>
+  <text x="28" y="264" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Format B: 10-Bit Quarter-Code Instruction (Erasable Only) &amp; 9-Bit Channel I/O</text>
+  <rect x="28" y="274" width="210" height="38" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/>
+  <text x="133" y="298" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">Bits 15–13: Opcode (3b)</text>
+  <rect x="238" y="274" width="150" height="38" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="313" y="298" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0F172A">Bits 12–11: QC (2b)</text>
+  <rect x="388" y="274" width="684" height="38" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+  <text x="730" y="298" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">Bits 10–1: 10-Bit Erasable Addr (0000₈–1777₈) [or B12–10=PC + 9b Chan]</text>
+  <rect x="28" y="332" width="510" height="32" rx="6" fill="#2563EB"/>
+  <text x="42" y="353" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Standard Opcodes (EXTEND = 0)</text>
+  <rect x="28" y="368" width="510" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="38" y="388" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">0 (000)</text>
+  <text x="102" y="388" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">TC K (12-bit Transfer Control; 00006₈ = EXTEND)</text>
+  <rect x="28" y="402" width="510" height="32" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="38" y="422" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">1 (001)</text>
+  <text x="102" y="422" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">QC=00: CCS E (10b)  |  QC≠00: TCF F (12b Fixed jump)</text>
+  <rect x="28" y="436" width="510" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="38" y="456" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">2 (010)</text>
+  <text x="102" y="456" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">00: DAS  |  01: LXCH  |  10: INCR  |  11: ADS (10b E)</text>
+  <rect x="28" y="470" width="510" height="32" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="38" y="490" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">3 (011)</text>
+  <text x="102" y="490" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">CA K (Clear &amp; Add 12-bit)</text>
+  <rect x="28" y="504" width="510" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="38" y="524" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">4 (100)</text>
+  <text x="102" y="524" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">CS K (Clear &amp; Subtract / Complement 12-bit)</text>
+  <rect x="28" y="538" width="510" height="32" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="38" y="558" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">5 (101)</text>
+  <text x="102" y="558" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">00: INDEX  |  01: DXCH  |  10: TS  |  11: XCH (10b E)</text>
+  <rect x="28" y="572" width="510" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="38" y="592" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">6 (110)</text>
+  <text x="102" y="592" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">AD K (Add 12-bit to A)</text>
+  <rect x="28" y="606" width="510" height="32" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="38" y="626" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">7 (111)</text>
+  <text x="102" y="626" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">MASK K (Bitwise AND 12-bit with A)</text>
+  <rect x="562" y="332" width="510" height="32" rx="6" fill="#DC2626"/>
+  <text x="576" y="353" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Extended Opcodes (After EXTEND = 00006₈)</text>
+  <rect x="562" y="368" width="510" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="572" y="388" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">0 (000)</text>
+  <text x="636" y="388" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">I/O (B12–10): READ, WRITE, RAND, WAND, ROR, WOR, RXOR, EDRUPT</text>
+  <rect x="562" y="402" width="510" height="32" fill="#FEF2F2" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="572" y="422" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">1 (001)</text>
+  <text x="636" y="422" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">QC=00: DV E (10b Divide)  |  QC≠00: BZF F (Branch Zero)</text>
+  <rect x="562" y="436" width="510" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="572" y="456" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">2 (010)</text>
+  <text x="636" y="456" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">00: MSU  |  01: QXCH  |  10: AUG  |  11: DIM (10b E)</text>
+  <rect x="562" y="470" width="510" height="32" fill="#FEF2F2" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="572" y="490" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">3 (011)</text>
+  <text x="636" y="490" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">DCA K (Double Clear &amp; Add 12-bit)</text>
+  <rect x="562" y="504" width="510" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="572" y="524" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">4 (100)</text>
+  <text x="636" y="524" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">DCS K (Double Clear &amp; Subtract 12-bit)</text>
+  <rect x="562" y="538" width="510" height="32" fill="#FEF2F2" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="572" y="558" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">5 (101)</text>
+  <text x="636" y="558" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">INDEX K (12-bit Index next instruction)</text>
+  <rect x="562" y="572" width="510" height="32" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="572" y="592" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">6 (110)</text>
+  <text x="636" y="592" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">QC=00: SU E (10b Subtract)  |  QC≠00: BZMF F (Branch ≤ 0)</text>
+  <rect x="562" y="606" width="510" height="32" fill="#FEF2F2" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="572" y="626" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F172A">7 (111)</text>
+  <text x="636" y="626" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#1E293B">MP K (Multiply 12-bit; result in A,L)</text>
+  <rect x="28" y="650" width="1044" height="36" rx="6" fill="#E2E8F0"/>
+  <text x="44" y="673" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Special Pseudo-Ops: INHINT (00004₈ = TC 4), RELINT (00003₈ = TC 3), RESUME (50017₈ = INDEX 0017₈), RETURN (00002₈ = TC Q).</text>
+</svg>

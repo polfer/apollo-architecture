@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 655" width="1100" height="655" role="img" aria-label="Block II AGC: 15-Bit Word Format &amp; Memory Banking">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="2" y="2" width="1096" height="651" rx="12" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+  <rect x="2" y="2" width="1096" height="68" rx="10" fill="#E2E8F0"/>
+  <rect x="2" y="54" width="1096" height="16" fill="#E2E8F0"/>
+  <line x1="2" y1="70" x2="1098" y2="70" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0F172A">Block II AGC: 15-Bit Word Format &amp; Memory Banking</text>
+  <text x="28" y="57" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#475569">Verified against Block II AGC hardware architecture &amp; Virtual AGC yaAGC address decoder</text>
+  <text x="28" y="102" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">1. Block II AGC Memory Word Format (15 Data Bits + 1 Odd Parity Bit)</text>
+  <rect x="28" y="118" width="64" height="46" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="60.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">BP</text>
+  <text x="60.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">Parity</text>
+  <rect x="92" y="118" width="64" height="46" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="124.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B15</text>
+  <text x="124.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">Sign</text>
+  <rect x="156" y="118" width="64" height="46" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="188.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B14</text>
+  <text x="188.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">Op</text>
+  <rect x="220" y="118" width="64" height="46" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="252.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B13</text>
+  <text x="252.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">Op</text>
+  <rect x="284" y="118" width="64" height="46" fill="#E0E7FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="316.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B12</text>
+  <text x="316.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">QC</text>
+  <rect x="348" y="118" width="64" height="46" fill="#E0E7FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="380.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B11</text>
+  <text x="380.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">QC</text>
+  <rect x="412" y="118" width="64" height="46" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="444.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B10</text>
+  <text x="444.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">Addr</text>
+  <rect x="476" y="118" width="64" height="46" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="508.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B9</text>
+  <text x="508.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">Addr</text>
+  <rect x="540" y="118" width="64" height="46" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="572.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B8</text>
+  <text x="572.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">Addr</text>
+  <rect x="604" y="118" width="64" height="46" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="636.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B7</text>
+  <text x="636.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">Addr</text>
+  <rect x="668" y="118" width="64" height="46" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="700.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B6</text>
+  <text x="700.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">Addr</text>
+  <rect x="732" y="118" width="64" height="46" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="764.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B5</text>
+  <text x="764.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">Addr</text>
+  <rect x="796" y="118" width="64" height="46" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="828.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B4</text>
+  <text x="828.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">Addr</text>
+  <rect x="860" y="118" width="64" height="46" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="892.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B3</text>
+  <text x="892.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">Addr</text>
+  <rect x="924" y="118" width="64" height="46" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="956.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B2</text>
+  <text x="956.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">Addr</text>
+  <rect x="988" y="118" width="64" height="46" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="1020.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0F172A">B1</text>
+  <text x="1020.0" y="156" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">Addr</text>
+  <line x1="92" y1="176" x2="1052" y2="176" stroke="#2563EB" stroke-width="2"/>
+  <text x="572.0" y="194" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1E293B">15-Bit Logical Word (5 Octal Digits: 00000₈ – 77777₈) | 1&apos;s Complement: +0 = 00000₈, -0 = 77777₈</text>
+  <text x="60.0" y="194" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#DC2626">Odd P</text>
+  <text x="28" y="234" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">2. 12-Bit Logical Address Map (4,096 Words: 0000₈ – 7777₈) &amp; Bank Registers</text>
+  <rect x="28" y="252" width="410" height="48" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+  <text x="42" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0F172A">0000₈ – 0057₈</text>
+  <text x="42" y="293" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1E293B">Central &amp; Interrupt Registers, Counters (E0)</text>
+  <rect x="28" y="310" width="410" height="64" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="42" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0F172A">0060₈ – 1377₈</text>
+  <text x="42" y="351" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1E293B">Unswitched Erasable RAM: E0, E1, E2 (768 w)</text>
+  <rect x="28" y="384" width="410" height="58" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.8"/>
+  <text x="42" y="406" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0F172A">1400₈ – 1777₈</text>
+  <text x="42" y="425" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1E293B">Switched Erasable Window (256 w) ← EBANK (EB)</text>
+  <rect x="28" y="452" width="410" height="68" rx="6" fill="#E0E7FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="42" y="474" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0F172A">2000₈ – 3777₈</text>
+  <text x="42" y="493" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1E293B">Switched Fixed Window (1,024 w) ← FBANK + Superbank</text>
+  <rect x="28" y="530" width="410" height="74" rx="6" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.8"/>
+  <text x="42" y="552" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0F172A">4000₈ – 7777₈</text>
+  <text x="42" y="571" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1E293B">Fixed-Fixed ROM: Banks 02 &amp; 03 (2,048 w)</text>
+  <rect x="480" y="252" width="276" height="106" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+  <text x="494" y="275" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#059669">EBANK (0003₈) / BBANK (0006₈)</text>
+  <text x="494" y="297" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0F172A">EB Bits 11–9 (BB Bits 3–1): 3 bits</text>
+  <text x="494" y="317" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#475569">Selects Erasable Bank E0–E7 (8 × 256 w)</text>
+  <text x="494" y="337" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#1E293B">Total Erasable RAM = 2,048 words</text>
+  <rect x="480" y="376" width="276" height="134" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+  <text x="494" y="399" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#2563EB">FBANK (0004₈) &amp; Channel 7</text>
+  <text x="494" y="421" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0F172A">FB Bits 15–11 (BB 15–11): 5 bits</text>
+  <text x="494" y="441" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#DC2626">CH07[7:5]: Superbank 3=011₂, 4=100₂</text>
+  <text x="494" y="463" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">If FB ≥ 30₈ &amp; CH07[7:5]=100₂ → FB+10₈</text>
+  <text x="494" y="485" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">Extends 32 banks to 36 (00–43₈)</text>
+  <line x1="480" y1="305" x2="442" y2="413.0" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <line x1="480" y1="440" x2="442" y2="486.0" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <rect x="792" y="252" width="280" height="106" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="2"/>
+  <text x="806" y="276" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Physical Erasable (Ferrite Core)</text>
+  <text x="806" y="299" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0F172A">8 Banks × 256 w = 2,048 words</text>
+  <text x="806" y="320" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• E0–E2: Unswitched + windowed</text>
+  <text x="806" y="339" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• E3–E7: Accessed via EBANK only</text>
+  <rect x="792" y="376" width="280" height="202" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="806" y="400" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Physical Fixed (Core Rope ROM)</text>
+  <text x="806" y="423" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0F172A">36 Banks × 1,024 w = 36,864 words</text>
+  <text x="806" y="446" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• Banks 00–01: Windowed (FB=0,1)</text>
+  <text x="806" y="466" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• Banks 02–03: Fixed-Fixed (4000₈+)</text>
+  <text x="806" y="486" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1E293B">• Banks 04–27₈: Standard Switched</text>
+  <text x="806" y="506" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#1E293B">• Banks 30–37₈: Superbank 3 (011₂)</text>
+  <text x="806" y="526" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#DC2626" font-weight="600">• Banks 40–43₈: Superbank 4 (100₂)</text>
+  <text x="806" y="553" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#475569">44–47₈ unpopulated (parity fail)</text>
+  <line x1="756" y1="305" x2="788" y2="305" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="756" y1="440" x2="788" y2="440" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="28" y="600" width="1044" height="36" rx="6" fill="#E2E8F0"/>
+  <text x="44" y="623" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Note: BBANK (0006₈) mirrors FBANK (bits 15–11) and EBANK (bits 3–1) so DTCB/DTCF switch both banks atomically.</text>
+</svg>

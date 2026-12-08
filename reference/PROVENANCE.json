@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "project": "The Architecture of Apollo",
+  "generated_utc": "2026-12-08T04:45:00Z",
+  "collections": [
+    {
+      "id": "Comanche055",
+      "local_path": "source/agc/Comanche055",
+      "upstream_url": "https://github.com/chrislgarry/Apollo-11",
+      "upstream_subpath": "Comanche055/",
+      "commit_or_revision": "e7576d50f7c279a707cfaa71be2020592dbf43a8",
+      "retrieval_date": "2026-12-08",
+      "license": "Public Domain (Public Domain Mark 1.0 / MIT Instrumentation Laboratory / NASA)",
+      "transcription_history": "Transcribed by Virtual AGC volunteers from digitized MIT Museum hardcopy scans of Apollo 11 Command Module software Comanche 055 (Colossus 2A), mirrored in chrislgarry/Apollo-11.",
+      "known_discrepancies": "chrislgarry/Apollo-11 preserves an older Virtual AGC snapshot (pre-2017 ProoferComments fixes) with several renamed filenames (e.g., FIXED_FIXED_CONSTANT_POOL.agc vs FIXED-FIXED_CONSTANT_POOL.agc) and lacks Comanche055.binsource; assembling MAIN.agc directly with current yaYUL reports 1 fatal error. Use source/agc/virtualagc-Comanche055 for yaYUL/binsource bit-exact rope verification.",
+      "file_count": 86
+    },
+    {
+      "id": "Luminary099",
+      "local_path": "source/agc/Luminary099",
+      "upstream_url": "https://github.com/chrislgarry/Apollo-11",
+      "upstream_subpath": "Luminary099/",
+      "commit_or_revision": "e7576d50f7c279a707cfaa71be2020592dbf43a8",
+      "retrieval_date": "2026-12-08",
+      "license": "Public Domain (Public Domain Mark 1.0 / MIT Instrumentation Laboratory / NASA)",
+      "transcription_history": "Transcribed by Virtual AGC volunteers from digitized MIT Museum hardcopy scans of Apollo 11 Lunar Module software Luminary 099 (Luminary 1A), mirrored in chrislgarry/Apollo-11.",
+      "known_discrepancies": "chrislgarry/Apollo-11/Luminary099/MAIN.agc references $LAMBERT_AIMPOINT_GUIDANCE.agc and $TRIM_GIMBAL_CNTROL_SYSTEM.agc while the directory contains GENERAL_LAMBERT_AIMPOINT_GUIDANCE.agc and TRIM_GIMBAL_CONTROL_SYSTEM.agc, and lacks AP11ROPE.binsource and pre-2017 ProoferComments fixes. Use source/agc/virtualagc-Luminary099 for yaYUL/binsource bit-exact assembly.",
+      "file_count": 91
+    },
+    {
+      "id": "virtualagc-Comanche055",
+      "local_path": "source/agc/virtualagc-Comanche055",
+      "upstream_url": "https://github.com/virtualagc/virtualagc",
+      "upstream_subpath": "Comanche055/",
+      "commit_or_revision": "52654f19a5f13bf12a98fd840fd82508b5630d76",
+      "retrieval_date": "2026-12-08",
+      "license": "Public Domain (MIT Instrumentation Laboratory / NASA; Virtual AGC transcription)",
+      "transcription_history": "Upstream maintained Virtual AGC edition of Comanche 055 (Colossus 2A, Assembly 2021113-051, April 1, 1969), including octopus/ProoferComments OCR comment proofing and Comanche055.binsource octal rope verification.",
+      "known_discrepancies": "Includes Virtual AGC build metadata (CMakeLists.txt, Default.style, Apollo32.png, Comanche055.binsource) alongside .agc files; assembles cleanly with yaYUL (exit code 0).",
+      "file_count": 90
+    },
+    {
+      "id": "virtualagc-Luminary099",
+      "local_path": "source/agc/virtualagc-Luminary099",
+      "upstream_url": "https://github.com/virtualagc/virtualagc",
+      "upstream_subpath": "Luminary099/",
+      "commit_or_revision": "52654f19a5f13bf12a98fd840fd82508b5630d76",
+      "retrieval_date": "2026-12-08",
+      "license": "Public Domain (MIT Instrumentation Laboratory / NASA; Virtual AGC transcription)",
+      "transcription_history": "Upstream maintained Virtual AGC edition of Luminary 099 (Luminary 1A, Apollo 11 LM), including ProoferComments proofing, 5-way Luminary diff fixes, and AP11ROPE.binsource.",
+      "known_discrepancies": "Includes Virtual AGC build metadata alongside .agc files; assembles cleanly with yaYUL (exit code 0, with 1 benign ERASABLE_ASSIGNMENTS.agc bank warning).",
+      "file_count": 99
+    },
+    {
+      "id": "ags",
+      "local_path": "source/ags",
+      "upstream_url": "https://github.com/virtualagc/virtualagc",
+      "upstream_subpath": "FP6/ and FP8/",
+      "commit_or_revision": "52654f19a5f13bf12a98fd840fd82508b5630d76",
+      "retrieval_date": "2026-12-08",
+      "license": "Public Domain (TRW / NASA Abort Guidance System Flight Programs 6 and 8; Virtual AGC transcription)",
+      "transcription_history": "Both FP6 (Apollo 11 AGS Flight Program 6) and FP8 (Apollo 13+ AGS Flight Program 8) survived as scanned assembly listings preserved by Davis Peticolas and scanned by John Pultorak, transcribed and proofed by Ron Burkey (2005) and Mike Stewart (2017).",
+      "known_discrepancies": "FP8.aea is completely proofed against the binary scan and assembles with yaLEMAP (exit code 0). FP6.aea was adapted from FP8.aea: lower memory 0000-3777 octal is fully proofed, while upper memory 4000-7777 octal shares an identical checksum with FP8 and was not independently re-proofed line-by-line for comments.",
+      "file_count": 10
+    },
+    {
+      "id": "virtualagc",
+      "local_path": "source/virtualagc",
+      "upstream_url": "https://github.com/virtualagc/virtualagc",
+      "upstream_subpath": "COPYING, LICENSE.txt, Makefile*, Tools/{checkdec.c,oct2bin.c,ropediff.py}, yaAGC/, yaYUL/, yaAGS/, yaLEMAP/, yaDEDA/, yaDSKY/",
+      "commit_or_revision": "52654f19a5f13bf12a98fd840fd82508b5630d76",
+      "retrieval_date": "2026-12-08",
+      "license": "GPLv2+ (GNU General Public License v2 or later; see COPYING and LICENSE.txt)",
+      "transcription_history": "Virtual AGC emulator, cross-assemblers (yaYUL, yaLEMAP), headless engines (yaAGC, yaAGS), and GTK+ GUI source references (yaDEDA, yaDSKY) by Ronald S. Burkey and contributors.",
+      "known_discrepancies": "Partial selective subset of upstream repository: excludes unrelated missions, wxWidgets yaDSKY2/yaDEDA2 GUI sources, and OCR/Proofer tools; retains Tools/checkdec.c required by yaAGC/Makefile and yaDEDA/src/main.c & yaDSKY/src/main.c referenced by libyaAGC.a Makefile touch rules.",
+      "file_count": 677
+    },
+    {
+      "id": "documents",
+      "local_path": "documents",
+      "upstream_url": "https://ntrs.nasa.gov/ and https://www.ibiblio.org/apollo/NARA-SW/",
+      "upstream_subpath": "NTRS citations 19700008096, 19880069935, 19690024052, 19700076776, 19720025985; NARA RG 255 R-567-sec6.pdf",
+      "commit_or_revision": "NTRS/NARA archival snapshots as of 2026-12-08",
+      "retrieval_date": "2026-12-08",
+      "license": "Public Domain / U.S. Government Use Permitted (NTRS GOV_PUBLIC_USE_PERMITTED / PUBLIC_USE_PERMITTED; NARA RG 255)",
+      "transcription_history": "Original unmodified PDFs downloaded directly from NASA Technical Reports Server (NTRS) API and Virtual AGC NARA Fort Worth archive mirror.",
+      "known_discrepancies": "Documents whose redistribution rights could not be unambiguously verified as public domain (e.g., MIT Museum-archived R-489, TRW manuals without explicit NTRS release) are excluded locally and documented as external-only in SOURCE-MANIFEST.md and REF-* notes.",
+      "file_count": 6
+    }
+  ]
+}

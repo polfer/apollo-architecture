@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+
+# Node / TypeScript
+node_modules/
+*.tsbuildinfo
+
+# Compiled C binaries
+*.o
+*.out
+
+# Obsidian volatile workspace state (keep portable settings app.json, appearance.json, core-plugins.json, graph.json)
+book/.obsidian/workspace.json
+book/.obsidian/workspace-mobile.json
+book/.obsidian/cache
+book/.trash/
