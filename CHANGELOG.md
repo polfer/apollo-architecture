@@ -8,6 +8,20 @@ For the detailed vault-internal build and verification log, see:
 
 ---
 
+## [1.1.0] — 2026-12-08
+
+### Added
+- **Browser-Based 3D Apollo LM Landing Simulator (`sim/`):**
+  - First-person Commander's canted triangular window with `0°–46°` LPD reticle, Three.js lunar terrain (`tranquility-base` with West Crater boulder field, `flat-mare`, `hadley-rille`, `fra-mauro`), low-altitude lunar dust obscuration, and offline vendored MIT Three.js `0.172.0`.
+  - 50 Hz guidance & flight physics (`P63`–`P68`, LPD redesignation, `±1 ft/s` ROD clicks, TTCA manual mode, `1201`/`1202` Executive alarms, `CONTACT LIGHT` / `ENGINE STOP`), working DSKY, FDAI, dual-scale X-pointer, Alt/Alt-Rate tape, and propellant bingo timers.
+  - 4-stage NASA training progression (`T1`–`T4`), 3 difficulty levels (`ROOKIE`, `ASTRONAUT`, `COMMANDER`), 5 post-training scenarios including the Apollo 11 Historical Run (`H1`), simulated voice callouts with captions, and a Flight Reference Drawer linking directly into `book/` with static `sim/dist/book-index.json` support.
+  - Comprehensive unit, regression, book-link, and headless Chromium WebGL E2E tests under `sim/tests/`.
+- **Static HTML Web Book & GitHub Pages Deployment (`tools/build_pages.mjs`, `.github/workflows/pages.yml`):**
+  - Zero-dependency static site builder compiling all 397 Obsidian notes in `book/` (with working `[[Wikilinks]]`, embedded NASA photos & SVG diagrams, callouts, Mermaid rendering, client-side search, and dark/light theme) alongside the playable 3D simulator (`sim/`) and raw `book/` files into `_site/` with `.nojekyll`.
+  - Automated GitHub Actions workflow deploying the combined Web Book and Simulator to GitHub Pages on every push to `main`.
+
+---
+
 ## [1.0.2] — 2026-12-08
 
 ### Added

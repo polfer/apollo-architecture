@@ -17,8 +17,11 @@ This file describes the structure, editorial standards, licensing boundaries, an
 - **`reference/` — Read-Only Primary Archive**
   - Contains 1,060 unmodified archival files verified by `reference/CHECKSUMS.sha256` and documented in `reference/PROVENANCE.json`.
   - **Do not edit or write build artifacts inside `reference/`.** If an archival file is ever intentionally added or updated, update both `reference/PROVENANCE.json` and `reference/CHECKSUMS.sha256`.
-- **`tools/` — Validation & Isolated Build Tooling**
+- **`sim/` — Browser-Based 3D Apollo LM Landing Simulator**
+  - MIT-licensed TypeScript + Three.js cockpit simulator (`P63`–`P68`) with offline vendored Three.js runtime (`sim/vendor/`), static `sim/dist/book-index.json`, and local server (`sim/serve.mjs`). Never import GPLv2+ code from `reference/source/virtualagc/`.
+- **`tools/` — Validation, Static Site & Isolated Build Tooling**
   - `tools/validate_vault.py`: stdlib-only Python 3.9+ validator implementing 16 vault, provenance, and checksum checks.
+  - `tools/build_pages.mjs`: zero-dependency static HTML book + simulator builder generating `_site/` (gitignored) for GitHub Pages via `.github/workflows/pages.yml`.
   - `tools/docker/`: isolated `debian:bookworm-slim` container setup for compiling and testing Virtual AGC tools (`yaYUL`, `yaAGC`, `yaLEMAP`, `binLEMAP`, `yaAGS`) without touching host configuration or `reference/`.
 
 ## Editorial & Epistemic Standards

@@ -4,7 +4,12 @@
 
 > **About this project:** This is a personal learning project built with AI assistance to aggregate primary Apollo 11 flight software, NASA engineering reports, runnable educational models, and structured study notes into a single portable Obsidian vault to explore and share freely with friends. Treat it as an enthusiast's study guide and curated archive — whenever exact verification matters, check the unmodified primary sources in `reference/`.
 
-A standalone, illustrated technical book, cross-linked engineering knowledge graph, annotated primary-source library, executable modern code suite, and hands-on lab collection covering the computing systems of the Apollo program — with deep emphasis on **Apollo 11**, the **Block II Apollo Guidance Computer (AGC)**, and the Lunar Module **Abort Guidance System (AGS)**.
+### Read Online or Play in Your Browser (GitHub Pages)
+
+- **Web Edition of the Book:** https://polfer.github.io/apollo-architecture/
+- **3D Apollo LM Landing Simulator:** https://polfer.github.io/apollo-architecture/sim/
+
+A standalone, illustrated technical book, cross-linked engineering knowledge graph, annotated primary-source library, executable modern code suite, hands-on lab collection, and browser-based 3D Lunar Module landing simulator covering the computing systems of the Apollo program — with deep emphasis on **Apollo 11**, the **Block II Apollo Guidance Computer (AGC)**, and the Lunar Module **Abort Guidance System (AGS)**.
 
 ---
 
@@ -20,6 +25,7 @@ A standalone, illustrated technical book, cross-linked engineering knowledge gra
 
 - **`book/` (Import this):** A complete, standalone Obsidian vault with minimal portable `.obsidian/` settings (`app.json`, `appearance.json`, `core-plugins.json`, `graph.json`), **zero third-party plugins**, **no web server**, and all embedded images (`book/90 - Images/`) and diagrams (`book/91 - Diagrams/` + 51 inline Mermaid diagrams) stored locally.
 - **`reference/` (Leave outside Obsidian, keep in place):** Holds 1,060 checksummed archival files — unmodified Apollo 11 AGC/AGS flight software (`.agc`/`.aea`), Virtual AGC emulator C/GTK source code, and 6 NASA NTRS/NARA PDFs (~175 MB). Importing it into Obsidian would clutter search, graph view, and file indexing. **Keep `reference/` as a sibling directory next to `book/`** so relative links (`../reference/...`) inside the vault continue to resolve.
+- **`sim/` (Leave outside Obsidian):** Browser-based Three.js Apollo Lunar Module final-landing simulator (`P63`–`P68`) with DSKY, cockpit instrumentation, 4-stage training progression, Apollo 11 Tranquility Base run, and an in-app `book/` reference drawer.
 - **`tools/` (Leave outside Obsidian):** Repository validation and Docker-isolated emulator verification tooling.
 - **`AGENTS.md` (Leave outside Obsidian):** Repository guide for AI coding assistants and contributors covering vault rules, licensing boundaries, and verification commands.
 
@@ -67,8 +73,17 @@ apollo-architecture/
 │   │   ├── ags/               # TRW MARCO 4418 Flight Programs FP6 and FP8
 │   │   └── virtualagc/        # Virtual AGC GPLv2+ emulator & cross-assembler sources (yaAGC/yaYUL/yaAGS/yaLEMAP)
 │   └── documents/             # 6 verified public-domain NASA NTRS & NARA RG 255 PDFs
-└── tools/                     # Verification & safe container-isolated build tooling
+├── sim/                       # Three.js + TypeScript Apollo LM final-landing simulator (MIT)
+│   ├── index.html             # First-person LM cockpit entry (offline importmap)
+│   ├── serve.mjs              # Local 127.0.0.1 HTTP server + /api/book-index for [[Wikilinks]]
+│   ├── scripts/               # sync-vendor.mjs (Three.js runtime) and build.mjs (esbuild bundle)
+│   ├── src/                   # physics/, scenarios/, references/, audio/, render/, ui/, main.ts
+│   ├── styles/                # cockpit.css (dark LM instrumentation & DSKY styling)
+│   ├── vendor/                # Vendored MIT Three.js runtime + THREE_LICENSE.txt
+│   └── tests/                 # Node physics, DSKY/alarm, book-link, and headless browser tests
+└── tools/                     # Verification, static site generator & container-isolated build tooling
     ├── validate_vault.py      # Stdlib-only Python 3.9+ validator (16 structural & provenance checks)
+    ├── build_pages.mjs        # Zero-dependency static HTML book + sim Pages builder -> _site/
     └── docker/
         ├── virtualagc.Dockerfile
         └── verify_virtualagc.sh
@@ -144,6 +159,26 @@ Verify all 1,060 archived source files and PDFs against their recorded SHA-256 d
 ```
 
 Upstream repository URLs, exact Git commits, transcription notes, and known discrepancies (including why `chrislgarry/Apollo-11` differs from `virtualagc/virtualagc` during `yaYUL` assembly) are documented in [`reference/PROVENANCE.json`](reference/PROVENANCE.json) and [`book/40 - Original Source Code/`](book/40%20-%20Original%20Source%20Code/).
+
+### 5. Apollo LM Landing Simulator (`sim/`) & Static Web Edition (`tools/build_pages.mjs`)
+
+Play the first-person Lunar Module final-landing simulator (`P63`–`P68`) offline in your browser with interactive links into `book/`:
+
+```sh
+# Install dev/runtime dependencies once (or use existing sim/vendor/ runtime directly)
+npm --prefix sim install --no-audit --no-fund
+node sim/scripts/sync-vendor.mjs
+
+# Typecheck & bundle sim/src/main.ts -> sim/dist/main.js (+ static dist/book-index.json)
+./sim/node_modules/.bin/tsc -p sim/tsconfig.json --noEmit
+node sim/scripts/build.mjs
+
+# Serve locally on http://127.0.0.1:4173/sim/ (serves sim/ + book/ + /api/book-index)
+node sim/serve.mjs
+
+# Build the combined static HTML Web Book + Simulator site into _site/ (deployed via GitHub Actions)
+node tools/build_pages.mjs --out _site
+```
 
 ---
 

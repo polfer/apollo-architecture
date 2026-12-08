@@ -24,3 +24,6 @@ book/.obsidian/workspace.json
 book/.obsidian/workspace-mobile.json
 book/.obsidian/cache
 book/.trash/
+
+# Generated static site output (deployed via GitHub Actions to GitHub Pages)
+_site/

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apollo Lunar Module Landing Simulator — The Architecture of Apollo</title>
+  <link rel="stylesheet" href="./styles/cockpit.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Top Meta Bar (outside the cockpit window) -->
+    <header class="meta-bar" aria-label="Mission Controls Bar">
+      <div class="meta-left">
+        <span class="meta-brand">LM-5 EAGLE</span>
+        <span id="meta-mission-badge" class="meta-pill">T1 · Hover &amp; Touchdown</span>
+        <span id="meta-difficulty-badge" class="meta-pill meta-pill-muted">ASTRONAUT</span>
+        <span id="meta-clock" class="meta-clock" aria-label="Mission Elapsed Time">T+ 00:00</span>
+      </div>
+
+      <div class="meta-center" role="group" aria-label="Time Warp">
+        <span class="meta-label">WARP</span>
+        <button type="button" class="warp-btn is-active" data-warp="1" id="btn-warp-1">1x</button>
+        <button type="button" class="warp-btn" data-warp="2" id="btn-warp-2">2x</button>
+        <button type="button" class="warp-btn" data-warp="4" id="btn-warp-4">4x</button>
+      </div>
+
+      <div class="meta-right">
+        <button type="button" class="meta-btn" id="btn-toggle-objectives" aria-expanded="true">Objectives</button>
+        <button type="button" class="meta-btn" id="btn-mute" aria-pressed="false">Audio: ON</button>
+        <button type="button" class="meta-btn" id="btn-missions">Missions</button>
+        <button type="button" class="meta-btn meta-btn-accent" id="btn-book-drawer">Flight Reference (book/)</button>
+        <button type="button" class="meta-btn" id="btn-reset">Reset</button>
+      </div>
+    </header>
+
+    <!-- Collapsible Training Objective Strip (separate from window viewport) -->
+    <section id="objective-strip" class="objective-strip" aria-label="Mission Objectives">
+      <div class="objective-main">
+        <span id="objective-title" class="objective-title">Training Stage 1 — Semiautomatic ROD &amp; X-Pointer</span>
+        <ul id="objective-list" class="objective-list"></ul>
+      </div>
+      <div id="objective-topics" class="objective-topics"></div>
+    </section>
+
+    <!-- Main First-Person LM Cockpit Workspace -->
+    <main class="cockpit-grid">
+      <!-- Left Bay: Commander's Window + Comm Strip + Flight Instruments -->
+      <section class="cockpit-left" aria-label="Commander Station">
+        <!-- Commander's Triangular Canted Window -->
+        <div id="window-viewport" class="window-viewport">
+          <div id="lunar-canvas-container" class="lunar-canvas-container"></div>
+          <!-- Etched 0°-46° LPD Reticle SVG Overlay (calibrated via projectLpdAnglesToNdc) -->
+          <svg
+            id="lpd-reticle-svg"
+            class="lpd-reticle-svg"
+            viewBox="0 0 1000 600"
+            preserveAspectRatio="none"
+            aria-label="Landing Point Designator 0 to 46 degree window reticle"
+          >
+            <g id="lpd-scale-group"></g>
+            <g id="lpd-aim-diamond" class="lpd-aim-diamond" visibility="hidden">
+              <polygon points="0,-14 14,0 0,14 -14,0" />
+              <line x1="-22" y1="0" x2="-15" y2="0" />
+              <line x1="15" y1="0" x2="22" y2="0" />
+              <text id="lpd-aim-label" x="20" y="5">LPD 42°</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Synchronized Crew / MOCR Comm Captions Strip (below window sill) -->
+        <div class="comm-strip" aria-live="polite" aria-label="Voice Loop Captions">
+          <span id="comm-speaker" class="comm-speaker">ALDRIN</span>
+          <span id="comm-text" class="comm-text">Standing by for powered descent telemetry.</span>
+          <button type="button" id="comm-book-link" class="comm-book-link" hidden>Read in book/</button>
+          <button type="button" id="btn-comm-log" class="comm-log-btn">Comms Log</button>
+        </div>
+
+        <div id="comm-log-drawer" class="comm-log-drawer" hidden>
+          <div class="comm-log-header">
+            <span>Flight Loop Transcript</span>
+            <button type="button" id="btn-close-comm-log" class="mini-close-btn">Close</button>
+          </div>
+          <ul id="comm-log-list" class="comm-log-list"></ul>
+        </div>
+
+        <!-- Lower-Left LM Flight Instruments Console -->
+        <section class="instruments-console" aria-label="Flight Instruments">
+          <!-- FDAI "8-Ball" Attitude Indicator -->
+          <div class="inst-card inst-fdai">
+            <div class="inst-header">
+              <span>FDAI ATTITUDE</span>
+              <span id="fdai-mode-tag" class="inst-subtag">PGNS</span>
+            </div>
+            <div class="fdai-wrap">
+              <canvas id="fdai-canvas" width="168" height="168" aria-label="FDAI 8-ball attitude indicator"></canvas>
+            </div>
+            <div class="inst-readouts">
+              <span>P <strong id="val-pitch">+00.0°</strong></span>
+              <span>R <strong id="val-roll">+00.0°</strong></span>
+              <span>Y <strong id="val-yaw">+00.0°</strong></span>
+            </div>
+          </div>
+
+          <!-- Cross-Pointer (X-Pointer) Horizontal Velocity -->
+          <div class="inst-card inst-xptr">
+            <div class="inst-header">
+              <span>X-POINTER VEL</span>
+              <span id="xptr-scale-tag" class="inst-subtag">HI ±10</span>
+            </div>
+            <svg id="xpointer-svg" class="xpointer-svg" viewBox="0 0 160 160" aria-label="Cross-pointer horizontal velocity indicator">
+              <rect x="4" y="4" width="152" height="152" rx="10" class="xptr-face" />
+              <line x1="80" y1="10" x2="80" y2="150" class="xptr-axis" />
+              <line x1="10" y1="80" x2="150" y2="80" class="xptr-axis" />
+              <circle cx="80" cy="80" r="24" class="xptr-ring" />
+              <circle cx="80" cy="80" r="48" class="xptr-ring" />
+              <!-- Ticks -->
+              <line x1="32" y1="76" x2="32" y2="84" class="xptr-tick" />
+              <line x1="56" y1="77" x2="56" y2="83" class="xptr-tick" />
+              <line x1="104" y1="77" x2="104" y2="83" class="xptr-tick" />
+              <line x1="128" y1="76" x2="128" y2="84" class="xptr-tick" />
+              <line x1="76" y1="32" x2="84" y2="32" class="xptr-tick" />
+              <line x1="77" y1="56" x2="83" y2="56" class="xptr-tick" />
+              <line x1="77" y1="104" x2="83" y2="104" class="xptr-tick" />
+              <line x1="76" y1="128" x2="84" y2="128" class="xptr-tick" />
+              <!-- Moving horizontal & vertical needles -->
+              <line id="xptr-needle-lat" x1="80" y1="14" x2="80" y2="146" class="xptr-needle" />
+              <line id="xptr-needle-fwd" x1="14" y1="80" x2="146" y2="80" class="xptr-needle" />
+              <circle cx="80" cy="80" r="3" class="xptr-center-dot" />
+            </svg>
+            <div class="inst-readouts">
+              <span>FOR <strong id="val-fwd-fps">+0.0</strong></span>
+              <span>LAT <strong id="val-lat-fps">+0.0</strong></span>
+            </div>
+          </div>
+
+          <!-- Altitude / Altitude-Rate Tape Meter -->
+          <div class="inst-card inst-tape">
+            <div class="inst-header">
+              <span>ALT / ALT RATE</span>
+              <span class="inst-subtag">FT · FT/S</span>
+            </div>
+            <svg id="altrate-tape-svg" class="altrate-tape-svg" viewBox="0 0 152 160" aria-label="Altitude and altitude rate tape meter">
+              <rect x="4" y="4" width="66" height="152" rx="4" class="tape-bg" />
+              <rect x="82" y="4" width="66" height="152" rx="4" class="tape-bg" />
+              <g id="tape-alt-marks"></g>
+              <g id="tape-rate-marks"></g>
+              <!-- Center lubber index lines -->
+              <polygon points="4,74 14,80 4,86" class="tape-lubber" />
+              <line x1="14" y1="80" x2="70" y2="80" class="tape-lubber-line" />
+              <polygon points="82,74 92,80 82,86" class="tape-lubber" />
+              <line x1="92" y1="80" x2="148" y2="80" class="tape-lubber-line" />
+              <text x="37" y="16" class="tape-col-hdr">ALT</text>
+              <text x="115" y="16" class="tape-col-hdr">HDOT</text>
+            </svg>
+            <div class="inst-readouts">
+              <span>AGL <strong id="val-agl-ft">300</strong></span>
+              <span>HDOT <strong id="val-hdot-fps">-3.0</strong></span>
+            </div>
+          </div>
+
+          <!-- Propellant Quantity, Hover Bingo, RCS & Landing Radar Status -->
+          <div class="inst-card inst-prop">
+            <div class="inst-header">
+              <span>PROPELLANT</span>
+              <span id="val-thrust-pct" class="inst-subtag">THR 0%</span>
+            </div>
+            <div class="prop-block">
+              <div class="prop-row">
+                <span>DPS QTY</span>
+                <strong id="val-dps-pct">100.0%</strong>
+              </div>
+              <div class="prop-bar-track"><div id="bar-dps" class="prop-bar-fill"></div></div>
+              <div class="prop-row">
+                <span>HOVER REM</span>
+                <strong id="val-hover-sec">90 s</strong>
+              </div>
+              <div class="prop-lamps">
+                <span id="lamp-low-level" class="caution-lamp">LOW LEVEL</span>
+                <span id="lamp-bingo" class="caution-lamp caution-lamp-red">BINGO</span>
+              </div>
+            </div>
+            <div class="prop-block prop-rcs-block">
+              <div class="prop-row">
+                <span>RCS QTY</span>
+                <strong id="val-rcs-pct">100%</strong>
+              </div>
+              <div class="prop-bar-track prop-bar-track-sm"><div id="bar-rcs" class="prop-bar-fill prop-bar-rcs"></div></div>
+              <div class="prop-lamps">
+                <span id="lamp-lr-alt" class="caution-lamp">LR ALT</span>
+                <span id="lamp-lr-vel" class="caution-lamp">LR VEL</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Right Bay: Guidance/Stick Controls + 19-Key DSKY -->
+      <aside class="cockpit-right" aria-label="Guidance Controls and DSKY">
+        <!-- Guidance Mode, Contact Light / Engine Stop, ACA / ROD / TTCA -->
+        <section class="controls-panel" aria-label="Flight Controls">
+          <div class="annunciator-row">
+            <div id="lamp-contact-light" class="contact-light" role="status" aria-live="polite">
+              CONTACT<br />LIGHT
+            </div>
+            <button type="button" id="btn-engine-stop" class="engine-stop-btn">
+              ENGINE<br />STOP
+              <span class="btn-kbd">SPACE</span>
+            </button>
+            <div class="mode-stack">
+              <div id="lamp-pgns-mode" class="mode-badge is-auto">PGNS AUTO · P66</div>
+              <div class="mode-btn-row">
+                <button type="button" id="btn-att-hold" class="ctrl-mini-btn" title="H — Enter P66 Attitude Hold / ROD">ATT HOLD [H]</button>
+                <button type="button" id="btn-level-assist" class="ctrl-mini-btn" title="X — Level Attitude (Rookie Only)" hidden>LEVEL [X]</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sticks-grid">
+            <!-- Right-Hand ACA + ROD -->
+            <div class="stick-card">
+              <div class="stick-header">
+                <span>ACA (RHC)</span>
+                <span id="aca-role-tag" class="stick-subtag">ATT / RATE</span>
+              </div>
+              <div class="dpad-grid" aria-label="ACA Attitude or Redesignation Controls">
+                <button type="button" class="pad-btn" data-aca="yaw-left" title="Yaw Left (Q)">Q ↺</button>
+                <button type="button" class="pad-btn" data-aca="pitch-fwd" title="Pitch Down / LPD +0.5° (W / Up)">W ▲</button>
+                <button type="button" class="pad-btn" data-aca="yaw-right" title="Yaw Right (E)">E ↻</button>
+                <button type="button" class="pad-btn" data-aca="roll-left" title="Roll Left / LPD -2° (A / Left)">A ◀</button>
+                <span class="pad-center">ACA</span>
+                <button type="button" class="pad-btn" data-aca="roll-right" title="Roll Right / LPD +2° (D / Right)">D ▶</button>
+                <span></span>
+                <button type="button" class="pad-btn" data-aca="pitch-back" title="Pitch Up / LPD -0.5° (S / Down)">S ▼</button>
+                <span></span>
+              </div>
+              <div class="rod-box">
+                <div class="rod-hdr">
+                  <span>ROD SWITCH</span>
+                  <strong id="val-rod-fps">-3 ft/s</strong>
+                </div>
+                <div class="rod-btns">
+                  <button type="button" id="btn-rod-minus" class="rod-btn" title="[ or -">-1 ft/s</button>
+                  <button type="button" id="btn-rod-plus" class="rod-btn" title="] or +">+1 ft/s</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Left-Hand TTCA (Translation + Manual Throttle) -->
+            <div class="stick-card">
+              <div class="stick-header">
+                <span>TTCA (THC)</span>
+                <span id="ttca-mode-tag" class="stick-subtag">AUTO THR</span>
+              </div>
+              <div class="dpad-grid" aria-label="TTCA Translation Jets">
+                <span></span>
+                <button type="button" class="pad-btn" data-ttca="surge-fwd" title="Translate Forward (I)">I ▲</button>
+                <span></span>
+                <button type="button" class="pad-btn" data-ttca="strafe-left" title="Translate Left (J)">J ◀</button>
+                <span class="pad-center">RCS</span>
+                <button type="button" class="pad-btn" data-ttca="strafe-right" title="Translate Right (L)">L ▶</button>
+                <span></span>
+                <button type="button" class="pad-btn" data-ttca="surge-back" title="Translate Aft (K)">K ▼</button>
+                <span></span>
+              </div>
+              <div class="throttle-box">
+                <div class="throttle-hdr">
+                  <label for="slider-ttca-throttle">THROTTLE (R/F)</label>
+                  <button type="button" id="btn-auto-throttle" class="ctrl-mini-btn" disabled>AUTO (P66)</button>
+                </div>
+                <input
+                  id="slider-ttca-throttle"
+                  class="ttca-slider"
+                  type="range"
+                  min="10"
+                  max="100"
+                  step="1"
+                  value="27"
+                  aria-label="TTCA Manual Throttle Percent"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Authentic 19-Key AGC DSKY -->
+        <section class="dsky-panel" aria-label="Display and Keyboard (DSKY)">
+          <div class="dsky-top-row">
+            <!-- Left: Caution & Status Lamps -->
+            <div class="dsky-lamps-grid" aria-label="DSKY Status and Caution Lamps">
+              <div id="dsky-lamp-uplinkActy" class="dsky-lamp">UPLINK<br />ACTY</div>
+              <div id="dsky-lamp-temp" class="dsky-lamp dsky-lamp-warn">TEMP</div>
+              <div id="dsky-lamp-noAtt" class="dsky-lamp">NO ATT</div>
+              <div id="dsky-lamp-gimbalLock" class="dsky-lamp dsky-lamp-warn">GIMBAL<br />LOCK</div>
+              <div id="dsky-lamp-stby" class="dsky-lamp">STBY</div>
+              <div id="dsky-lamp-prog" class="dsky-lamp dsky-lamp-warn">PROG</div>
+              <div id="dsky-lamp-keyRel" class="dsky-lamp">KEY REL</div>
+              <div id="dsky-lamp-restart" class="dsky-lamp dsky-lamp-warn">RESTART</div>
+              <div id="dsky-lamp-oprErr" class="dsky-lamp dsky-lamp-warn">OPR ERR</div>
+              <div id="dsky-lamp-tracker" class="dsky-lamp dsky-lamp-warn">TRACKER</div>
+              <div class="dsky-lamp dsky-lamp-blank" aria-hidden="true"></div>
+              <div id="dsky-lamp-alt" class="dsky-lamp dsky-lamp-warn">ALT</div>
+              <div class="dsky-lamp dsky-lamp-blank" aria-hidden="true"></div>
+              <div id="dsky-lamp-vel" class="dsky-lamp dsky-lamp-warn">VEL</div>
+            </div>
+
+            <!-- Right: Electroluminescent 7-Segment Registers -->
+            <div class="dsky-display-well">
+              <div class="dsky-well-top">
+                <div id="dsky-lamp-compActy" class="dsky-comp-acty">COMP<br />ACTY</div>
+                <div class="dsky-reg-pair">
+                  <span class="dsky-lbl">PROG</span>
+                  <span id="dsky-prog" class="dsky-digits-2">66</span>
+                </div>
+              </div>
+              <div class="dsky-vn-row">
+                <div class="dsky-reg-pair">
+                  <span class="dsky-lbl">VERB</span>
+                  <span id="dsky-verb" class="dsky-digits-2">06</span>
+                </div>
+                <div class="dsky-reg-pair">
+                  <span class="dsky-lbl">NOUN</span>
+                  <span id="dsky-noun" class="dsky-digits-2">60</span>
+                </div>
+              </div>
+              <div class="dsky-divider"></div>
+              <div id="dsky-r1" class="dsky-digits-6">+00000</div>
+              <div class="dsky-divider"></div>
+              <div id="dsky-r2" class="dsky-digits-6">+00000</div>
+              <div class="dsky-divider"></div>
+              <div id="dsky-r3" class="dsky-digits-6">+00000</div>
+            </div>
+          </div>
+
+          <!-- Contextual Help Badge for 1201/1202 alarms, V06N64, or V57E -->
+          <div id="dsky-help-badge" class="dsky-help-badge" hidden>
+            <span id="dsky-help-text" class="dsky-help-text"></span>
+            <button type="button" id="dsky-help-btn" class="dsky-help-btn">Inspect in book/</button>
+          </div>
+
+          <!-- 19-Key DSKY Keypad -->
+          <div class="dsky-keypad" role="group" aria-label="DSKY 19-Key Pad">
+            <button type="button" class="dsky-key dsky-key-fn" data-dsky-key="VERB">VERB</button>
+            <button type="button" class="dsky-key dsky-key-fn" data-dsky-key="NOUN">NOUN</button>
+            <button type="button" class="dsky-key" data-dsky-key="+">+</button>
+            <button type="button" class="dsky-key" data-dsky-key="7">7</button>
+            <button type="button" class="dsky-key" data-dsky-key="8">8</button>
+            <button type="button" class="dsky-key" data-dsky-key="9">9</button>
+            <button type="button" class="dsky-key dsky-key-fn" data-dsky-key="CLR">CLR</button>
+
+            <button type="button" class="dsky-key dsky-key-fn dsky-key-span-h" data-dsky-key="PRO">PRO</button>
+            <button type="button" class="dsky-key" data-dsky-key="-">-</button>
+            <button type="button" class="dsky-key" data-dsky-key="4">4</button>
+            <button type="button" class="dsky-key" data-dsky-key="5">5</button>
+            <button type="button" class="dsky-key" data-dsky-key="6">6</button>
+            <button type="button" class="dsky-key dsky-key-fn" data-dsky-key="KEY REL">KEY<br />REL</button>
+
+            <button type="button" class="dsky-key dsky-key-fn" data-dsky-key="ENTR">ENTR</button>
+            <button type="button" class="dsky-key dsky-key-fn" data-dsky-key="RSET">RSET</button>
+            <button type="button" class="dsky-key" data-dsky-key="0">0</button>
+            <button type="button" class="dsky-key" data-dsky-key="1">1</button>
+            <button type="button" class="dsky-key" data-dsky-key="2">2</button>
+            <button type="button" class="dsky-key" data-dsky-key="3">3</button>
+            <div class="dsky-key-spacer" aria-hidden="true"></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Mission & Difficulty Selector Modal -->
+  <div id="mission-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mission-modal-title" hidden>
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="mission-modal-title">Apollo LM Flight Selection</h2>
+          <p class="modal-subtitle">Select a 4-stage training module, historical Apollo 11 Eagle descent, or post-training landing challenge.</p>
+        </div>
+        <button type="button" id="btn-close-mission-modal" class="mini-close-btn">Resume</button>
+      </div>
+
+      <div class="difficulty-bar" role="radiogroup" aria-label="Difficulty Level">
+        <span class="difficulty-label">DIFFICULTY:</span>
+        <button type="button" class="diff-btn" data-difficulty="ROOKIE">Rookie (+40% Fuel, X Level)</button>
+        <button type="button" class="diff-btn is-selected" data-difficulty="ASTRONAUT">Astronaut (Authentic)</button>
+        <button type="button" class="diff-btn" data-difficulty="COMMANDER">Commander (-18% Fuel, LR Dropouts)</button>
+      </div>
+
+      <div class="scenario-groups">
+        <div>
+          <h3 class="scenario-group-hdr">4-Stage Training Progression</h3>
+          <div id="training-scenario-list" class="scenario-grid"></div>
+        </div>
+        <div>
+          <h3 class="scenario-group-hdr">Historical &amp; Challenge Landings</h3>
+          <div id="challenge-scenario-list" class="scenario-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mission Debrief Modal -->
+  <div id="debrief-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="debrief-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="debrief-outcome-pill" class="debrief-pill">LANDED SAFE</span>
+          <h2 id="debrief-title">Touchdown Telemetry &amp; Debrief</h2>
+        </div>
+        <div id="debrief-score-box" class="debrief-score">--</div>
+      </div>
+      <p id="debrief-reason" class="debrief-reason"></p>
+      <div id="debrief-telemetry-grid" class="debrief-telemetry-grid"></div>
+      <div class="debrief-links-section">
+        <h3>Recommended Chapters in <em>The Architecture of Apollo</em></h3>
+        <div id="debrief-book-links" class="debrief-book-links"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-debrief-retry" class="meta-btn meta-btn-accent">Fly Again</button>
+        <button type="button" id="btn-debrief-missions" class="meta-btn">Select Mission</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Flight Reference (book/) Drawer -->
+  <aside id="book-drawer" class="book-drawer" aria-label="Flight Reference Book Drawer" hidden>
+    <div class="book-drawer-header">
+      <div>
+        <span class="book-drawer-kicker">THE ARCHITECTURE OF APOLLO</span>
+        <h2 id="book-drawer-title">Flight Reference</h2>
+      </div>
+      <div class="book-drawer-actions">
+        <button type="button" id="btn-book-back" class="mini-close-btn" disabled>Back</button>
+        <button type="button" id="btn-close-book-drawer" class="mini-close-btn">Close</button>
+      </div>
+    </div>
+    <div class="book-drawer-body">
+      <nav id="book-topic-list" class="book-topic-list" aria-label="Book Topics"></nav>
+      <article id="book-article" class="book-article">
+        <div id="book-article-meta" class="book-article-meta"></div>
+        <div id="book-article-summary" class="book-article-summary"></div>
+        <div id="book-article-content" class="book-article-content"></div>
+      </article>
+    </div>
+  </aside>
+
+  <script type="module" src="./dist/main.js"></script>
+</body>
+</html>

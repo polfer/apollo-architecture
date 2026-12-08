@@ -41,6 +41,7 @@ The MIT License above applies to all original text, diagrams, code, and configur
 - Original architectural diagrams under `book/91 - Diagrams/` and inline Mermaid diagrams across `book/`.
 - Original standalone modern educational code models and test suites under `book/42 - Modern Code Examples/` (`python/`, `typescript/`, `c/`). These models do **not** incorporate or link against GPL code from `reference/source/virtualagc/`.
 - Original validation scripts and Docker verification scripts under `tools/` (`tools/validate_vault.py`, `tools/docker/virtualagc.Dockerfile`, `tools/docker/verify_virtualagc.sh`).
+- Original Apollo Lunar Module final-landing simulator under `sim/` (`sim/index.html`, `sim/serve.mjs`, `sim/scripts/`, `sim/src/`, `sim/styles/`, `sim/tests/`). Like `book/42 - Modern Code Examples/`, `sim/` is authored independently from primary Apollo equations and does **not** incorporate or link against GPL code from `reference/source/virtualagc/`.
 - Root project files (`README.md`, `CHANGELOG.md`, `LICENSE.md`, `AGENTS.md`).
 
 ---
@@ -57,6 +58,7 @@ The following brought-in materials are preserved alongside the original work as 
 | **`reference/source/ags/`** (`FP6`, `FP8`) | **Public Domain** | Original LM Abort Guidance System software by **TRW Systems Group** under NASA/Grumman subcontract. Preserved by **Davis Peticolas**, scanned by **John Pultorak**, transcribed by **Ronald S. Burkey**, and proofed by **Mike Stewart**. |
 | **`reference/documents/`** (6 PDFs) | **Public Domain / U.S. Government Work / NTRS Public Use Permitted / NARA RG 255** | Official NASA Technical Reports Server (NTRS) and National Archives (NARA Record Group 255) historical engineering reports. See [`reference/PROVENANCE.json`](reference/PROVENANCE.json). |
 | **Remaining 19 files in `book/90 - Images/`** | **Public Domain** (U.S. Government Work, 17 U.S.C. § 105 / NASA) | NASA photographs, schematics, and mission imagery. Individual provenance and archive identifiers are recorded in [`book/99 - Project Administration/ASSET-MANIFEST.md`](book/99%20-%20Project%20Administration/ASSET-MANIFEST.md) and `book/92 - References/REF-IMG-002.md` through `REF-IMG-020.md`. |
+| **`sim/vendor/`** (`three.module.min.js`, `three.core.min.js`) | **MIT License** | Three.js 3D WebGL library by Three.js authors; upstream MIT license text is preserved in [`sim/vendor/THREE_LICENSE.txt`](sim/vendor/THREE_LICENSE.txt). |
 
 ### Boundary Note on GPLv2+ Separation
 

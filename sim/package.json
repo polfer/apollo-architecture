@@ -1,0 +1,22 @@
+{
+  "name": "apollo-architecture-sim",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Original MIT-licensed Apollo Lunar Module final-landing simulator for The Architecture of Apollo",
+  "scripts": {
+    "sync-vendor": "node scripts/sync-vendor.mjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "./node_modules/.bin/tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.172.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.1",
+    "typescript": "^5.9.3"
+  }
+}
