@@ -31,7 +31,7 @@ status: verified
 - **Workspace Root:** Repository root (`apollo-architecture/`)
 - **Obsidian Vault Root:** `book/`
 - **Primary Reference Archive:** `reference/`
-- **Baseline Specification:** `prompt.md` (SHA-256 `cd006b47a21f3aae47b263d1dd1287c56c61307a22b26c6d150a66d1ed2bef28`, preserved untouched)
+- **Contributor & AI Guidelines:** [AGENTS.md](../../AGENTS.md)
 
 ## Core Objectives
 

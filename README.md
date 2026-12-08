@@ -2,7 +2,9 @@
 
 *Hardware, Software, and the Engineering That Took Humanity to the Moon*
 
-A standalone, richly illustrated technical book, cross-linked engineering knowledge graph, annotated primary-source library, executable modern code suite, and hands-on lab collection covering the computing systems of the Apollo program — with deep emphasis on **Apollo 11**, the **Block II Apollo Guidance Computer (AGC)**, and the Lunar Module **Abort Guidance System (AGS)**.
+> **About this project:** This is a personal learning project built with AI assistance to aggregate primary Apollo 11 flight software, NASA engineering reports, runnable educational models, and structured study notes into a single portable Obsidian vault to explore and share freely with friends. Treat it as an enthusiast's study guide and curated archive — whenever exact verification matters, check the unmodified primary sources in `reference/`.
+
+A standalone, illustrated technical book, cross-linked engineering knowledge graph, annotated primary-source library, executable modern code suite, and hands-on lab collection covering the computing systems of the Apollo program — with deep emphasis on **Apollo 11**, the **Block II Apollo Guidance Computer (AGC)**, and the Lunar Module **Abort Guidance System (AGS)**.
 
 ---
 
@@ -19,7 +21,7 @@ A standalone, richly illustrated technical book, cross-linked engineering knowle
 - **`book/` (Import this):** A complete, standalone Obsidian vault with minimal portable `.obsidian/` settings (`app.json`, `appearance.json`, `core-plugins.json`, `graph.json`), **zero third-party plugins**, **no web server**, and all embedded images (`book/90 - Images/`) and diagrams (`book/91 - Diagrams/` + 51 inline Mermaid diagrams) stored locally.
 - **`reference/` (Leave outside Obsidian, keep in place):** Holds 1,060 checksummed archival files — unmodified Apollo 11 AGC/AGS flight software (`.agc`/`.aea`), Virtual AGC emulator C/GTK source code, and 6 NASA NTRS/NARA PDFs (~175 MB). Importing it into Obsidian would clutter search, graph view, and file indexing. **Keep `reference/` as a sibling directory next to `book/`** so relative links (`../reference/...`) inside the vault continue to resolve.
 - **`tools/` (Leave outside Obsidian):** Repository validation and Docker-isolated emulator verification tooling.
-- **`prompt.md` (Leave untouched):** Preserved original project specification baseline. `tools/validate_vault.py` verifies its SHA-256 checksum (`cd006b47a21f3aae47b263d1dd1287c56c61307a22b26c6d150a66d1ed2bef28`) as Check 1.
+- **`AGENTS.md` (Leave outside Obsidian):** Repository guide for AI coding assistants and contributors covering vault rules, licensing boundaries, and verification commands.
 
 ---
 
@@ -30,7 +32,7 @@ apollo-architecture/
 ├── README.md                  # You are here
 ├── CHANGELOG.md               # Repository release history (see also book/99 - Project Administration/CHANGELOG.md)
 ├── LICENSE.md                 # MIT License for original work + third-party/archival license boundaries
-├── prompt.md                  # Preserved original specification baseline (do not modify)
+├── AGENTS.md                  # Guidelines for AI assistants and contributors
 ├── book/                      # <-- OPEN THIS FOLDER AS YOUR OBSIDIAN VAULT
 │   ├── .obsidian/             # Minimal portable Obsidian config (no third-party plugins)
 │   ├── 00 - Start Here/       # Landing note, TOC, Reading Guide, Architecture at a Glance
@@ -80,7 +82,7 @@ All commands below are designed to be run from the repository root without pollu
 
 ### 1. Vault & Archive Validator (`tools/validate_vault.py`)
 
-Zero external dependencies (Python 3.9+ standard library only). Verifies all 16 checks: host preservation (`prompt.md`), internal wikilinks, ambiguous note names, embedded assets, relative links into `reference/`, YAML frontmatter, Markdown syntax, inline Mermaid syntax, `REF-*` citations, image attribution, orphan notes, duplicate assets, chapter `Prev`/`Next` navigation chains, chapter completeness/word targets, source provenance, and all 1,060 SHA-256 checksums.
+Zero external dependencies (Python 3.9+ standard library only). Verifies all 16 checks: repository root integrity, internal wikilinks, ambiguous note names, embedded assets, relative links into `reference/`, YAML frontmatter, Markdown syntax, inline Mermaid syntax, `REF-*` citations, image attribution, orphan notes, duplicate assets, chapter `Prev`/`Next` navigation chains, chapter completeness/word targets, source provenance, and all 1,060 SHA-256 checksums.
 
 ```sh
 # Run all 16 local validation checks

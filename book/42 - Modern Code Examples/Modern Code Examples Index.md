@@ -28,7 +28,7 @@ status: explanatory-model
 
 ## Why Three Languages?
 
-Following the architectural split in `prompt.md` Section 9, each language is chosen for the layer of the Apollo stack it illuminates best:
+Each language is chosen for the layer of the Apollo computing stack it illuminates best:
 
 | Suite | Guide | Target Domain | Execution Environment | Reference |
 | :--- | :--- | :--- | :--- | :--- |

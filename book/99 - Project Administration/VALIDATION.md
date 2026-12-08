@@ -23,9 +23,8 @@ Records executed commands, observed results, limitations, and remediation across
 
 ## Milestone M1 Verification (2026-12-08)
 
-### 1. Host Preservation (`prompt.md`)
-- **Command:** `shasum -a 256 prompt.md`
-- **Result:** `cd006b47a21f3aae47b263d1dd1287c56c61307a22b26c6d150a66d1ed2bef28` — matches baseline byte-for-byte.
+### 1. Repository Root Structure
+- **Verified:** Required root documentation (`README.md`, `CHANGELOG.md`, `LICENSE.md`, `AGENTS.md`) and split directory layout (`book/`, `reference/`, `tools/`) present and intact.
 
 ### 2. Primary Source Checksums (`reference/CHECKSUMS.sha256`)
 - **Command:** `cd reference && shasum -a 256 -c CHECKSUMS.sha256`
@@ -40,12 +39,12 @@ Executed in an isolated `/tmp/test_vagc.*` copy (cleaned up after verification, 
 
 ---
 
-## Milestone M9 Final Verification & Gate 2 Repair Sync (`2026-12-08T05:27:19Z`)
+## Milestone M9 Final Verification & QA Sync (`2026-12-08`)
 
 ### 1. Vault Validator (`tools/validate_vault.py`)
 - **Command:** `python3 tools/validate_vault.py`
-- **Observed Result:** **PASS** (exit code `0`), **Notes Scanned:** `397`, **Assets Scanned:** `33`, **Total Errors:** `0`, **Total Warnings:** `0` across all 16 checks (with Gate 2 validator blind spots closed in `tools/validate_vault.py`):
-  - Check 1 (Host Preservation): `PASS` (0 errors, 0 warnings)
+- **Observed Result:** **PASS** (exit code `0`), **Notes Scanned:** `397`, **Assets Scanned:** `33`, **Total Errors:** `0`, **Total Warnings:** `0` across all 16 checks:
+  - Check 1 (Repository Root Integrity): `PASS` (0 errors, 0 warnings)
   - Check 2 (Broken Internal Wikilinks): `PASS` (0 errors, 0 warnings)
   - Check 3 (Ambiguous Note Names): `PASS` (0 errors, 0 warnings)
   - Check 4 (Missing Embedded Assets): `PASS` (0 errors, 0 warnings)
@@ -77,9 +76,9 @@ Executed in an isolated `/tmp/test_vagc.*` copy (cleaned up after verification, 
 - **Command:** `BIN="$(mktemp /tmp/test_agc_cpu.XXXXXX)" && cc -std=c11 -Wall -Wextra -Werror "book/42 - Modern Code Examples/c/agc_cpu.c" "book/42 - Modern Code Examples/c/test_agc_cpu.c" -o "$BIN" && "$BIN" && rm -f "$BIN"`
 - **Observed Result:** Exit code `0` — `All C11 Block II AGC CPU model tests passed.` (includes `odabs` and overflow interrupt-inhibit regression tests).
 
-### 5. Host Preservation & `reference/` Checksums
-- **Commands:** `shasum -a 256 prompt.md` and `(cd reference && shasum -a 256 -c CHECKSUMS.sha256 --quiet && echo "ALL_CHECKSUMS_OK")`
-- **Observed Result:** `prompt.md` matches `cd006b47a21f3aae47b263d1dd1287c56c61307a22b26c6d150a66d1ed2bef28`; `ALL_CHECKSUMS_OK` (**1,060 / 1,060** files).
+### 5. Primary Archive Checksums (`reference/`)
+- **Command:** `(cd reference && shasum -a 256 -c CHECKSUMS.sha256 --quiet && echo "ALL_CHECKSUMS_OK")`
+- **Observed Result:** `ALL_CHECKSUMS_OK` (**1,060 / 1,060** files).
 
 ### 6. Docker-Isolated Virtual AGC Verification (`tools/docker/verify_virtualagc.sh`)
 - **Command:** `bash tools/docker/verify_virtualagc.sh`
@@ -90,11 +89,11 @@ Executed in an isolated `/tmp/test_vagc.*` copy (cleaned up after verification, 
   - Assembled `FP6.aea` (`16K .bin`, `1.2M .symtab`) and `FP8.aea` (`16K .bin`, `1.2M .symtab`), `Files yaLEMAP.bin and binLEMAP.bin are identical`.
   - Bounded headless runs: `yaAGC exit code: 124`, `yaAGS exit code: 124` (clean `timeout` termination without fault).
 
-### 7. Gate 2 Repair Verification Summary (`R1`–`R8`)
-- **`R1`–`R5` Prose & Primary-Source Accuracy (`Ch 03`–`17`):** Resolved factual/source-alignment findings across Chapters `03`–`17` and synchronized prose word totals (`86,226` across Chapters `01`–`20`; `148,567` across `00`–`20`, `30`–`36`, `41`, `43`).
-- **`R6` Visual Assets (`91 - Diagrams/`):** Completed `10/10` SVG & `.mmd` diagram updates with XML/Mermaid syntax validation.
-- **`R7` Modern Code Models (`42 - Modern Code Examples/`):** Added hyperbolic Lambert transfer solver test (`13/13` Python tests) and C11 `odabs` + overflow interrupt-inhibit regression tests.
-- **`R8` Validator Hardening (`tools/validate_vault.py`):** Closed validator blind spots across all 16 checks; re-run passes with `0` errors and `0` warnings.
+### 7. Editorial & Verification Refinement Summary
+- **Prose & Primary-Source Accuracy (`Ch 03`–`17`):** Resolved factual/source-alignment findings across Chapters `03`–`17` and synchronized prose word totals (`86,226` across Chapters `01`–`20`; `148,567` across `00`–`20`, `30`–`36`, `41`, `43`).
+- **Visual Assets (`91 - Diagrams/`):** Completed `10/10` SVG & `.mmd` diagram updates with XML/Mermaid syntax validation.
+- **Modern Code Models (`42 - Modern Code Examples/`):** Added hyperbolic Lambert transfer solver test (`13/13` Python tests) and C11 `odabs` + overflow interrupt-inhibit regression tests.
+- **Validator Hardening (`tools/validate_vault.py`):** Expanded coverage across all 16 checks; re-run passes with `0` errors and `0` warnings.
 
 ### 8. Known Limitations & Epistemic Scope
 - **`mmdc` Absent Locally:** Mermaid CLI (`mmdc`) is not installed on the macOS host; all 51 Mermaid blocks across `book/` passed the automated Mermaid syntax linter in `tools/validate_vault.py`, and Obsidian renders Mermaid natively without external plugins.

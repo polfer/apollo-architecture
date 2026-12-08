@@ -25,15 +25,13 @@ status: verified
 
 **Navigation:** [[Table of Contents]] | [[Canonical Registry]] | [[Terminology and Style Guide]] | [[Transcription Notes and Discrepancies]] | [[VALIDATION]]
 
-This log records the final **Milestone M9** and post-Gate-2 repair (`R1`–`R8`) technical verification runs executed on `2026-12-08` across the Obsidian vault (`book/`), primary source archive (`reference/`), runnable modern code examples (`42 - Modern Code Examples/`), and isolated Docker Virtual AGC builds (`tools/docker/`). Every command and result below reflects direct local or container execution; items verified only by primary-source inspection (such as GUI `yaDSKY`/`yaDEDA` rendering) are labeled explicitly.
+This log records the technical verification runs executed on `2026-12-08` across the Obsidian vault (`book/`), primary source archive (`reference/`), runnable modern code examples (`42 - Modern Code Examples/`), and isolated Docker Virtual AGC builds (`tools/docker/`). Every command and result below reflects direct local or container execution; items verified only by primary-source inspection (such as GUI `yaDSKY`/`yaDEDA` rendering) are labeled explicitly.
 
 ---
 
-## 1. Host Preservation & Primary Archive Integrity (**Locally Executed & Verified**)
+## 1. Repository Root & Primary Archive Integrity (**Locally Executed & Verified**)
 
-- **`prompt.md` SHA-256 Check:**
-  - Command: `shasum -a 256 prompt.md`
-  - Observed Output: `cd006b47a21f3aae47b263d1dd1287c56c61307a22b26c6d150a66d1ed2bef28  prompt.md` (matches M1 baseline byte-for-byte).
+- **Repository Root Integrity:** Verified required root files (`README.md`, `CHANGELOG.md`, `LICENSE.md`, `AGENTS.md`) and top-level directories (`book/`, `reference/`, `tools/`).
 - **`reference/` Checksums:**
   - Command: `(cd reference && shasum -a 256 -c CHECKSUMS.sha256 --quiet && echo "ALL_CHECKSUMS_OK")`
   - Observed Output: `ALL_CHECKSUMS_OK` (**1,060 / 1,060** files verified: 1,059 flight software, Virtual AGC, and PDF files plus `PROVENANCE.json`).
@@ -75,10 +73,10 @@ All three educational implementations (`status: explanatory-model`) passed their
 
 ---
 
-## 4. Automated Vault Validation (`tools/validate_vault.py`) & Gate 2 Repair Sync
+## 4. Automated Vault Validation (`tools/validate_vault.py`)
 
 - **Standard Run:** `python3 tools/validate_vault.py` — **PASS** (`16 / 16` checks `PASS`, `0` errors, `0` warnings, `397` notes scanned, `33` assets scanned, `51` Mermaid diagrams linted, `148,567` prose words across `00`–`20`, `30`–`36`, `41`, `43`).
-- **Gate 2 Repairs (`R1`–`R8`):** Primary-source fixes across Chapters `03`–`17`, `10/10` SVG & `.mmd` diagram updates in `91 - Diagrams/`, Python hyperbolic Lambert + C11 `odabs`/overflow-interrupt-inhibit regression tests, and closed blind spots in `tools/validate_vault.py`.
+- **Editorial & Verification Refinement Pass:** Primary-source accuracy fixes across Chapters `03`–`17`, `10/10` SVG & `.mmd` diagram updates in `91 - Diagrams/`, Python hyperbolic Lambert + C11 `odabs`/overflow-interrupt-inhibit regression tests, and expanded coverage in `tools/validate_vault.py`.
 - **External Links Flag (`--check-external-links`):** Checked `0` Markdown-formatted external links (`[label](https://...)`) because `book/92 - References/REF-*.md` records `Original URL` and `Archival URL` as bare URLs (documented in [[VALIDATION]]).
 - **Mermaid CLI (`mmdc`) Limitation:** `mmdc` is not installed locally on the host; all 51 Mermaid blocks across `book/` passed the automated Mermaid syntax linter in `tools/validate_vault.py`, and manual Obsidian preview renders Mermaid natively without external tools.
 

@@ -41,7 +41,7 @@ The MIT License above applies to all original text, diagrams, code, and configur
 - Original architectural diagrams under `book/91 - Diagrams/` and inline Mermaid diagrams across `book/`.
 - Original standalone modern educational code models and test suites under `book/42 - Modern Code Examples/` (`python/`, `typescript/`, `c/`). These models do **not** incorporate or link against GPL code from `reference/source/virtualagc/`.
 - Original validation scripts and Docker verification scripts under `tools/` (`tools/validate_vault.py`, `tools/docker/virtualagc.Dockerfile`, `tools/docker/verify_virtualagc.sh`).
-- Root project files (`README.md`, `CHANGELOG.md`, `LICENSE.md`, `prompt.md`).
+- Root project files (`README.md`, `CHANGELOG.md`, `LICENSE.md`, `AGENTS.md`).
 
 ---
 

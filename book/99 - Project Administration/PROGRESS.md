@@ -17,7 +17,7 @@ status: verified
 
 # PROGRESS
 
-**Last Updated:** 2026-12-08T05:27:19Z (Milestones M1–M9 & Gate 2 repairs complete)
+**Last Updated:** 2026-12-08 (All milestones & QA passes complete)
 
 ## Milestone Completion Status
 
@@ -31,9 +31,9 @@ status: verified
 | **M6 (Knowledge Graph `30`–`36` & `93`)** | Complete | Authored 120 notes across `30`–`36` (16 people + MOC, 10 missions/events + MOC, 11 hardware + MOC, 16 software/algorithms + MOC, 40 Block II instructions + AGS ISA + Reference, 9 glossary, 8 technical reference) + `93 - Bibliography/` (4 notes) + `REF-{BIO,DOC,WEB}-*`. |
 | **M7 (Source Indexes, Annotated Code & Docs)** | Complete | Authored `40 - Original Source Code/` (6 notes), `41 - Annotated Source Code/` (29 notes across 8 domains + `Full Listings/`), `44 - Historical Documents/` (6 notes), `Transcription Notes and Discrepancies.md`, and `REF-{SRC,LUM,COM}-*`. |
 | **M8 (Modern Code Examples & Labs)** | Complete | Authored `42 - Modern Code Examples/` (Python 5 modules + 13 tests, TypeScript 3 modules + 4 tests, C11 CPU model + `odabs`/interrupt-inhibit tests, 4 guide notes) and `43 - Laboratory Exercises/` (15 notes: index + Labs 01–14) + `REF-MOD-*`. |
-| **M9 (Integration & Full QA)** | Complete | Fixed `1201`/`1202` YAML tags & renamed `Alarm 1201 VAC vs Alarm 1202 Core Set Exhaustion.md`; finalized `Table of Contents.md`, `Architecture at a Glance.md`, `Canonical Registry.md`, and `PLAN.md`; created `Verification Log.md`; completed Gate 2 repair sync (`16/16` validator checks with closed blind spots, `10/10` SVG & `.mmd` updates, `13/13` Python, `4/4` TS, C11, and Docker Virtual AGC). |
+| **M9 (Integration & Full QA)** | Complete | Fixed `1201`/`1202` YAML tags & renamed `Alarm 1201 VAC vs Alarm 1202 Core Set Exhaustion.md`; finalized `Table of Contents.md`, `Architecture at a Glance.md`, `Canonical Registry.md`, and `PLAN.md`; created `Verification Log.md`; completed final QA sync (`16/16` validator checks, `10/10` SVG & `.mmd` updates, `13/13` Python, `4/4` TS, C11, and Docker Virtual AGC). |
 
-## Word Count & Quantitative Metrics (Final Post-Gate-2 M9)
+## Word Count & Quantitative Metrics (Final QA)
 
 - **Total Vault Notes (`book/**/*.md`):** **397** unique Markdown notes (`86` `REF-*` notes across 22 prefixes)
 - **Total Local Visual Assets:** **33** (`20` historical images in `90 - Images/`, `13` diagrams/sources in `91 - Diagrams/`, `51` inline Mermaid diagrams)

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Comprehensive stdlib-only validator for The Architecture of Apollo Obsidian vault.
 
-Implements all 16 mandatory checks from SPEC.md Section 7.1 using Python 3.9+
-standard library modules only (zero third-party dependencies).
+Implements all 16 automated integrity, link, frontmatter, and provenance checks
+using Python 3.9+ standard library modules only (zero third-party dependencies).
 """
 
 from __future__ import annotations
@@ -23,8 +23,17 @@ import urllib.parse
 import urllib.request
 
 
-PROMPT_SHA256_BASELINE = (
-    "cd006b47a21f3aae47b263d1dd1287c56c61307a22b26c6d150a66d1ed2bef28"
+REQUIRED_ROOT_FILES: Tuple[str, ...] = (
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE.md",
+    "AGENTS.md",
+)
+
+REQUIRED_ROOT_DIRS: Tuple[str, ...] = (
+    "book",
+    "reference",
+    "tools",
 )
 
 VALID_TYPES: Set[str] = {
@@ -1375,7 +1384,7 @@ def validate_vault(
 
     issues: List[Issue] = []
     check_map: Dict[int, CheckResult] = {
-        1: CheckResult(1, "Host Preservation"),
+        1: CheckResult(1, "Repository Root Integrity"),
         2: CheckResult(2, "Broken Internal Wikilinks"),
         3: CheckResult(3, "Ambiguous Note Names"),
         4: CheckResult(4, "Missing Embedded Assets"),
@@ -1393,27 +1402,19 @@ def validate_vault(
         16: CheckResult(16, "Source Code Checksum Verification"),
     }
 
-    # --- Check 1: Host Preservation ---
-    prompt_path = root / "prompt.md"
-    if not prompt_path.is_file():
+    # --- Check 1: Repository Root Integrity ---
+    missing_files = [name for name in REQUIRED_ROOT_FILES if not (root / name).is_file()]
+    missing_dirs = [name for name in REQUIRED_ROOT_DIRS if not (root / name).is_dir()]
+    check_map[1].details["required_files"] = list(REQUIRED_ROOT_FILES)
+    check_map[1].details["required_dirs"] = list(REQUIRED_ROOT_DIRS)
+    for name in missing_files:
         issues.append(
-            Issue(1, "Host Preservation", "error", "prompt.md", None, "prompt.md is missing")
+            Issue(1, "Repository Root Integrity", "error", name, None, f"Required root file {name!r} is missing")
         )
-    else:
-        actual_sha = sha256_file(prompt_path)
-        check_map[1].details["prompt_sha256"] = actual_sha
-        check_map[1].details["expected_sha256"] = PROMPT_SHA256_BASELINE
-        if actual_sha != PROMPT_SHA256_BASELINE:
-            issues.append(
-                Issue(
-                    1,
-                    "Host Preservation",
-                    "error",
-                    "prompt.md",
-                    None,
-                    f"prompt.md SHA-256 mismatch: expected {PROMPT_SHA256_BASELINE}, got {actual_sha}",
-                )
-            )
+    for name in missing_dirs:
+        issues.append(
+            Issue(1, "Repository Root Integrity", "error", name, None, f"Required root directory {name!r} is missing")
+        )
 
     # Discover files in book/
     if not book_dir.is_dir():
